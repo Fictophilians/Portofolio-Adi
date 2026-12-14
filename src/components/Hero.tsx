@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { profile } from "../data/profile";
 import { useI18n } from "../i18n";
-import { useTypewriter } from "../hooks";
+import { useIsMobile, useTypewriter } from "../hooks";
 import IdentityCard from "./ui/IdentityCard";
+import InteractiveGrid from "./ui/InteractiveGrid";
 
 const enter = (delay: number) => ({
   initial: { opacity: 0, y: 14 },
@@ -13,10 +14,15 @@ const enter = (delay: number) => ({
 export default function Hero() {
   const { t } = useI18n();
   const typed = useTypewriter(profile.roles);
+  const isMobile = useIsMobile();
 
   return (
     <section id="home" className="blueprint-bg relative overflow-hidden border-b border-surface-border">
-      <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center px-4 py-14 sm:px-6 sm:py-20">
+      <InteractiveGrid
+        cellSize={isMobile ? 60 : 44}
+        className="[mask-image:radial-gradient(85%_75%_at_50%_45%,white,transparent)]"
+      />
+      <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="text-left">
             <motion.p {...enter(0.05)} className="font-mono text-sm text-text-muted">
