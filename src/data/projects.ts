@@ -1,0 +1,70 @@
+export interface Project {
+  name: string;
+  description: { id: string; en: string };
+  stack: string[];
+  /** "owner/repo" — used to enrich the card from the GitHub API. */
+  slug: string;
+  /** Defaults to https://github.com/<slug> when omitted. */
+  repo?: string;
+  featured?: boolean;
+  collaboration?: boolean;
+}
+
+/**
+ * Curated list. Cards navigate only to the GitHub repository.
+ * Static data is the fallback when the GitHub API is unavailable.
+ */
+export const projects: Project[] = [
+  {
+    name: "DevHunter",
+    description: {
+      id: "Aplikasi pelacak lamaran kerja & magang: auth cookie multi-user, CRUD lamaran dengan status pipeline, dashboard analitik, dan persistensi PostgreSQL lewat Prisma.",
+      en: "Job & internship application tracker: multi-user cookie auth, application CRUD with a status pipeline, analytics dashboard, and PostgreSQL persistence via Prisma.",
+    },
+    stack: ["TypeScript", "React", "Express", "PostgreSQL"],
+    slug: "Fictophilians/DevHunter",
+    repo: "https://github.com/Fictophilians/DevHunter",
+    featured: true,
+  },
+  {
+    name: "FadeIn",
+    description: {
+      id: "Sistem booking barbershop: REST API dan client Flutter. Pelanggan memilih layanan & jadwal, admin mengelola barber, layanan, foto, dan status booking.",
+      en: "Barbershop booking system: REST API plus Flutter client. Customers pick services & schedules; admins manage barbers, services, photos, and booking status.",
+    },
+    stack: ["Express", "MySQL", "JWT", "Flutter"],
+    slug: "Fictophilians/FadeIn",
+    featured: true,
+  },
+  {
+    name: "Bloggerist",
+    description: {
+      id: "Aplikasi blog mobile dengan backend Express terpisah — otentikasi JWT, CRUD artikel, kategori, dan pencarian. Card ini menuju repo aplikasi Flutter; backend ada di repo BackendBloggerist-express.",
+      en: "Mobile blog app with a separate Express backend — JWT auth, article CRUD, categories, and search. This card opens the Flutter app repo; the backend lives in BackendBloggerist-express.",
+    },
+    stack: ["Flutter", "Dart", "Express", "JWT"],
+    slug: "Fictophilians/BlogApp-Bloggerist",
+    featured: true,
+  },
+  {
+    name: "NOIR",
+    description: {
+      id: "Pengalaman belanja online modern: katalog produk, halaman detail, dan alur checkout dalam satu antarmuka e-commerce.",
+      en: "A modern online shopping experience: product catalog, detail pages, and a checkout flow in one e-commerce interface.",
+    },
+    stack: ["HTML", "CSS", "JavaScript"],
+    slug: "Fictophilians/PROJEK-UJI-LEVEL-NOIR",
+    featured: true,
+  },
+  {
+    name: "Dinely",
+    description: {
+      id: "Aplikasi pemesanan makanan berbasis Svelte — menu, keranjang, dan checkout. Proyek kolaborasi; kontribusi saya sebagai kontributor terbesar kedua di repo ini.",
+      en: "Svelte-based food ordering app — menu, cart, and checkout. A collaboration project; I am the second-largest contributor to this repository.",
+    },
+    stack: ["Svelte", "JavaScript"],
+    slug: "aras-SIGMA/Dinely",
+    repo: "https://github.com/aras-SIGMA/Dinely",
+    collaboration: true,
+  },
+];

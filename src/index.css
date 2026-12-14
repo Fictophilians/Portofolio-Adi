@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens — Obsidian/Soft-White canvas + Denim Blue accent.
+  60% canvas, 30% surface, 10% primary. Dark mode swaps canvas/surface roles.
+*/
+@theme {
+  --color-bg-base: #fafafa;
+  --color-surface-card: #ffffff;
+  --color-surface-border: #e6e6ea;
+  --color-text-main: #141419;
+  --color-text-muted: #5e5e6b;
+  --color-primary: #1560bd;
+  --color-primary-contrast: #fafafa;
+  --color-accent-soft: #eef2f7;
+
+  --color-success: #3e7c4f;
+  --color-warning: #a67c00;
+  --color-danger: #b4574e;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.dark {
+  --color-bg-base: #131316;
+  --color-surface-card: #1c1c22;
+  --color-surface-border: #2e2e38;
+  --color-text-main: #f5f5f7;
+  --color-text-muted: #a6a6b2;
+  --color-primary: #4a90d9;
+  --color-primary-contrast: #0b1220;
+  --color-accent-soft: #23232e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+/* hide page scrollbar, scrolling still works (same pattern as reference) */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Loader: terminal log lines entering one by one */
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.log-line {
+  animation: log-in 180ms ease both;
+}
+
+/* Theme toggle: circle expands/shrinks from the switch (View Transition) */
+@keyframes vt-expand {
+  from {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+@keyframes vt-shrink {
+  from {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.vt-to-light::view-transition-old(root) {
+  z-index: 9999;
+  animation: vt-shrink 650ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html.vt-to-light::view-transition-new(root) {
+  z-index: 1;
+}
+html.vt-to-dark::view-transition-old(root) {
+  z-index: 1;
+}
+html.vt-to-dark::view-transition-new(root) {
+  z-index: 9999;
+  animation: vt-expand 650ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html.vt-active,
+html.vt-active *:not([role="switch"]):not([role="switch"] *) {
+  transition: none !important;
+}
+
+/* Project card glow follows the pointer via --mx/--my custom properties */
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-primary) 16%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+.glow-card:hover::before,
+.glow-card:focus-within::before {
+  opacity: 1;
+}
+
+/* Certificate papers fan out from a slight rotation on group hover */
+.cert-paper {
+  transform: rotate(var(--r, 0deg));
+  transition: transform 300ms ease;
+}
+.group:hover .cert-paper,
+.group:focus-within .cert-paper {
+  transform: rotate(calc(var(--r, 0deg) * 2.4)) translateY(-6px);
+}
+
+/* Halftone footer wordmark */
+.halftone-word {
+  background-image: radial-gradient(
+    circle,
+    var(--color-text-main) 1.6px,
+    transparent 1.7px
+  );
+  background-size: 9px 9px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
