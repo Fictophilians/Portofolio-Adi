@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useI18n, type DictKey } from "../i18n";
 import { useTheme } from "../theme";
-import { profile } from "../data/profile";
 
 const LINKS: { href: string; path: string; key: DictKey }[] = [
   { href: "#about", path: "/about", key: "nav.about" },
@@ -33,13 +32,16 @@ export default function Navbar() {
       }`}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="#home" className="flex min-h-10 items-center gap-2 font-mono text-sm font-medium text-text-main">
+        <a
+          href="#home"
+          aria-label="Adi Setio Nugroho — portfolio"
+          className="flex min-h-10 items-center gap-2 font-mono text-sm font-medium text-text-main"
+        >
           <span className="text-success" aria-hidden="true">●</span>
-          <span>
-            {profile.username.toLowerCase()}
-            <span className="text-text-muted">:~$</span>
+          <span aria-hidden="true">
+            Adi Setio<span className="text-text-muted">:~$</span>
           </span>
-          <span className="hidden text-text-muted sm:inline">/portfolio</span>
+          <span aria-hidden="true" className="hidden text-text-muted sm:inline">/portfolio</span>
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
