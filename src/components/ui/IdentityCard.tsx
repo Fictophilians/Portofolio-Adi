@@ -1,11 +1,38 @@
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { profile } from "../../data/profile";
+import { prefersReducedMotion } from "../../hooks";
 
 /**
- * Minimal identity card: avatar, status pill, name, role, handle,
- * location, and social icon links. No tilt/holo — deliberately plain.
+ * Minimal identity card with a restrained cursor tilt + glare.
+ * Tilt is capped at ~6deg, disabled for touch and reduced motion.
  */
 export default function IdentityCard({ status }: { status: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const [transform, setTransform] = useState("perspective(900px)");
+  const [glare, setGlare] = useState({ x: 50, y: 50, o: 0 });
+  const [tilting, setTilting] = useState(false);
+
+  const onMove = (e: ReactPointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion() || e.pointerType === "touch") return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rx = (0.5 - py) * 8;
+    const ry = (px - 0.5) * 10;
+    setTilting(true);
+    setTransform(`perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`);
+    setGlare({ x: px * 100, y: py * 100, o: 1 });
+  };
+
+  const onLeave = () => {
+    setTilting(false);
+    setTransform("perspective(900px)");
+    setGlare((g) => ({ ...g, o: 0 }));
+  };
+
   const socials = [
     { label: "GitHub", href: profile.github, Icon: Github },
     { label: "LinkedIn", href: profile.linkedin, Icon: Linkedin },
@@ -13,8 +40,25 @@ export default function IdentityCard({ status }: { status: string }) {
   ];
 
   return (
-    <article className="rounded-lg border border-surface-border bg-surface-card p-6 transition-colors duration-200 hover:border-primary/40 sm:p-7">
-      <div className="flex items-start justify-between gap-4">
+    <article
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      style={{ transform }}
+      className={`relative overflow-hidden rounded-lg border border-surface-border bg-surface-card p-6 hover:border-primary/40 sm:p-7 ${
+        tilting ? "transition-transform duration-100 ease-out" : "transition-all duration-300 ease-out"
+      }`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+        style={{
+          opacity: glare.o,
+          background: `radial-gradient(380px circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.18), transparent 55%)`,
+        }}
+      />
+
+      <div className="relative flex items-start justify-between gap-4">
         <img
           src={profile.avatarUrl}
           alt=""
@@ -29,16 +73,16 @@ export default function IdentityCard({ status }: { status: string }) {
         </span>
       </div>
 
-      <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</h3>
-      <p className="mt-1 text-sm text-text-muted">
+      <h3 className="relative mt-5 font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</h3>
+      <p className="relative mt-1 text-sm text-text-muted">
         {profile.roles[0]} · <span className="font-mono">@{profile.username}</span>
       </p>
-      <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-text-muted">
+      <p className="relative mt-3 inline-flex items-center gap-1.5 text-sm text-text-muted">
         <MapPin size={15} aria-hidden="true" className="text-primary" />
         {profile.location}
       </p>
 
-      <div className="mt-6 flex items-center gap-2 border-t border-surface-border pt-5">
+      <div className="relative mt-6 flex items-center gap-2 border-t border-surface-border pt-5">
         {socials.map(({ label, href, Icon }) => (
           <a
             key={label}
