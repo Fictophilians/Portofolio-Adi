@@ -1,9 +1,9 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { profile } from "../data/profile";
 import { useI18n } from "../i18n";
-import { useIsMobile, useTypewriter } from "../hooks";
+import { prefersReducedMotion, useTypewriter } from "../hooks";
 import IdentityCard from "./ui/IdentityCard";
-import InteractiveGrid from "./ui/InteractiveGrid";
 
 const enter = (delay: number) => ({
   initial: { opacity: 0, y: 14 },
@@ -14,14 +14,61 @@ const enter = (delay: number) => ({
 export default function Hero() {
   const { t } = useI18n();
   const typed = useTypewriter(profile.roles);
-  const isMobile = useIsMobile();
+  const sectionRef = useRef<HTMLElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+
+  // Cursor spotlight over the static blueprint grid: lerped follow,
+  // fine pointers only, disabled under reduced motion.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const spot = spotlightRef.current;
+    if (!section || !spot) return;
+    if (prefersReducedMotion() || window.matchMedia("(pointer: coarse)").matches) return;
+
+    const target = { x: -9999, y: -9999 };
+    const current = { x: -9999, y: -9999 };
+    let raf = 0;
+
+    const loop = () => {
+      current.x += (target.x - current.x) * 0.16;
+      current.y += (target.y - current.y) * 0.16;
+      spot.style.background =
+        current.x < 0
+          ? "transparent"
+          : `radial-gradient(520px circle at ${current.x}px ${current.y}px, rgba(37,99,235,0.13), transparent 65%)`;
+      raf = requestAnimationFrame(loop);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      target.x = e.clientX - rect.left;
+      target.y = e.clientY - rect.top;
+      if (current.x < 0) {
+        current.x = target.x;
+        current.y = target.y;
+      }
+    };
+    const onLeave = () => {
+      target.x = -9999;
+      target.y = -9999;
+      current.x = -9999;
+      current.y = -9999;
+      spot.style.background = "transparent";
+    };
+
+    raf = requestAnimationFrame(loop);
+    section.addEventListener("pointermove", onMove);
+    section.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      section.removeEventListener("pointermove", onMove);
+      section.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
 
   return (
-    <section id="home" className="blueprint-bg relative overflow-hidden border-b border-surface-border">
-      <InteractiveGrid
-        cellSize={isMobile ? 60 : 44}
-        className="[mask-image:radial-gradient(85%_75%_at_50%_45%,white,transparent)]"
-      />
+    <section ref={sectionRef} id="home" className="blueprint-bg relative overflow-hidden border-b border-surface-border">
+      <div ref={spotlightRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
       <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="text-left">
