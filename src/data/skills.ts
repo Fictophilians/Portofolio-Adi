@@ -13,7 +13,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "frontend",
     title: { id: "Frontend & Mobile", en: "Frontend & Mobile" },
-    skills: ["TypeScript", "React", "Next.js", "Flutter / Dart", "Svelte", "Tailwind CSS"],
+    skills: ["TypeScript", "React", "Next.js", "Flutter", "Dart", "Svelte", "Tailwind CSS"],
   },
   {
     id: "database",
