@@ -57,21 +57,25 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div role="group" aria-label="Language" className="flex items-center font-mono text-xs font-medium">
-            {(["id", "en"] as const).map((l, i) => (
-              <span key={l} className="flex items-center">
-                {i === 1 ? <span className="mx-1 text-surface-border" aria-hidden="true">|</span> : null}
-                <button
-                  type="button"
-                  onClick={() => setLang(l)}
-                  aria-pressed={lang === l}
-                  className={`min-h-10 min-w-8 rounded px-1 uppercase transition-colors duration-200 ${
-                    lang === l ? "text-primary underline underline-offset-4" : "text-text-muted hover:text-text-main"
-                  }`}
-                >
-                  {l}
-                </button>
-              </span>
+          <div
+            role="group"
+            aria-label="Language"
+            className="flex items-center rounded-full border border-surface-border bg-surface-card p-1 font-mono text-xs font-medium"
+          >
+            {(["id", "en"] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => setLang(l)}
+                aria-pressed={lang === l}
+                className={`min-h-9 min-w-10 rounded-full px-3 uppercase transition-all duration-200 active:scale-[0.96] ${
+                  lang === l
+                    ? "bg-primary text-primary-contrast"
+                    : "text-text-muted hover:text-text-main"
+                }`}
+              >
+                {l}
+              </button>
             ))}
           </div>
 
