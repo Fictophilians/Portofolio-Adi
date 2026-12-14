@@ -67,7 +67,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="home" className="blueprint-bg relative overflow-hidden border-b border-surface-border">
+    <section ref={sectionRef} id="home" className="blueprint-bg relative scroll-mt-16 overflow-hidden border-b border-surface-border">
       <div ref={spotlightRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
       <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">

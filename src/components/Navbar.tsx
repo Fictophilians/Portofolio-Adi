@@ -35,6 +35,13 @@ export default function Navbar() {
         <a
           href="#home"
           aria-label="Adi Setio Nugroho — portfolio"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(false);
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+            window.history.replaceState(null, "", window.location.pathname);
+          }}
           className="flex min-h-10 items-center gap-2 font-mono text-sm font-medium text-text-main"
         >
           <span className="text-success" aria-hidden="true">●</span>
