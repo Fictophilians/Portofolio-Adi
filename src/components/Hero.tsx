@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { profile } from "../data/profile";
 import { useI18n } from "../i18n";
+import { useTypewriter } from "../hooks";
 import IdentityCard from "./ui/IdentityCard";
 
 const enter = (delay: number) => ({
@@ -11,6 +12,7 @@ const enter = (delay: number) => ({
 
 export default function Hero() {
   const { t } = useI18n();
+  const typed = useTypewriter(profile.roles);
 
   return (
     <section id="home" className="blueprint-bg relative overflow-hidden border-b border-surface-border">
@@ -30,16 +32,17 @@ export default function Hero() {
               {profile.name}
             </motion.h1>
 
-            <motion.ul {...enter(0.2)} className="mt-5 flex flex-wrap gap-2" aria-label="Roles">
-              {profile.roles.map((r) => (
-                <li
-                  key={r}
-                  className="rounded-sm border border-surface-border bg-surface-card px-3 py-1.5 font-mono text-xs font-medium text-text-main"
-                >
-                  {r}
-                </li>
-              ))}
-            </motion.ul>
+            <motion.p
+              {...enter(0.2)}
+              className="mt-4 h-7 font-mono text-base text-primary"
+              aria-label={profile.roles.join(", ")}
+            >
+              <span aria-hidden="true">
+                <span className="text-text-muted">&gt; </span>
+                {typed}
+              </span>
+              <span className="ml-0.5 inline-block h-4 w-[7px] animate-pulse bg-primary align-middle" aria-hidden="true" />
+            </motion.p>
 
             <motion.p {...enter(0.28)} className="mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
               {t("hero.tagline")}
