@@ -49,7 +49,7 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-10 items-center rounded-md px-3 font-mono text-[13px] text-text-muted transition-colors duration-200 hover:bg-accent-soft hover:text-primary"
+              className="relative inline-flex min-h-10 items-center rounded-md px-3 font-mono text-[13px] text-text-muted transition-colors duration-300 hover:bg-accent-soft hover:text-primary after:absolute after:inset-x-3 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
             >
               <span aria-hidden="true" className="text-primary/70">/</span>
               {l.path.slice(1)}
@@ -119,9 +119,9 @@ export default function Navbar() {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-11 items-center gap-3 rounded-md px-3 font-mono text-base text-text-main transition-colors hover:bg-accent-soft"
+                    className="group flex min-h-11 items-center gap-3 rounded-md px-3 font-mono text-base text-text-main transition-colors duration-200 hover:bg-accent-soft"
                   >
-                    <span className="text-primary" aria-hidden="true">→</span>
+                    <span className="text-primary transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
                     {l.path}
                     <span className="text-sm text-text-muted">— {t(l.key)}</span>
                   </a>
