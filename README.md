@@ -26,13 +26,14 @@ Semua konten terpusat di `src/data/` — tidak perlu menyentuh komponen:
 Catatan konten:
 
 - **Foto profil**: saat ini memakai avatar GitHub. Ganti `avatarUrl` di `profile.ts` dengan file lokal (mis. `/profile.jpg` di `public/`) saat foto asli siap.
-- **Sertifikat Dicoding**: tambahkan `link` verifikasi (`dicoding.com/certificates/...`) dan `image` (file `.webp` di `src/assets/`) di `certifications.ts` saat siap dipublikasikan.
-- **WhatsApp**: kosong secara default; isi `whatsapp` di `profile.ts` untuk menampilkan tombol WA di section kontak.
+- **Sertifikat Dicoding**: gambar sertifikat sudah termasuk di `src/assets/`. Tambahkan `link` verifikasi (`dicoding.com/certificates/...`) di `certifications.ts` kalau nanti tersedia.
+- **WhatsApp**: sudah terisi di `profile.ts` dan tampil di section kontak (layout 2×2) serta footer.
 
 ## Desain
 
 Token visual ada di `src/index.css` (`@theme` Tailwind v4) dan didokumentasikan di `design.md`:
-kanvas soft-white/obsidian, aksen denim blue `#1560BD`, font Space Grotesk (display), Inter (body), JetBrains Mono (label).
+identitas API Console + blueprint — kanvas paper `#F7F7F4`/obsidian `#0E1013`, aksen signal blue
+`#2563EB`, font Archivo (display), Inter (body), JetBrains Mono (route/label).
 
 ## Deploy
 

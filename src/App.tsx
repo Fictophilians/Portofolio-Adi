@@ -5,7 +5,6 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Certifications from "./components/Certifications";
-import GithubStats from "./components/GithubStats";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
@@ -37,7 +36,6 @@ export default function App() {
                 <Projects />
                 <Skills />
                 <Certifications />
-                <GithubStats />
                 <Contact />
               </main>
               <Footer />

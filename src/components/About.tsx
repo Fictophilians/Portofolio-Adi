@@ -1,42 +1,52 @@
 import { GraduationCap } from "lucide-react";
 import { useI18n } from "../i18n";
-import LangTitle from "./ui/LangTitle";
-import { RevealStagger, RevealItem, SectionHeading } from "./motion/Reveal";
+import { Reveal, SectionHeading } from "./motion/Reveal";
 import { profile } from "../data/profile";
 
 export default function About() {
   const { t } = useI18n();
+
+  const rows = [
+    { label: t("about.fieldName"), value: profile.name },
+    { label: t("about.fieldLocation"), value: profile.location },
+    { label: t("about.fieldStatus"), value: t("about.statusValue") },
+    { label: t("about.fieldFocus"), value: profile.focus },
+  ];
+
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
-      <SectionHeading overline="About" title={<LangTitle k="about.title" />} />
+      <SectionHeading method="GET" path="/about" />
 
-      <RevealStagger className="mt-8 grid gap-8 sm:mt-10 lg:grid-cols-[1fr_320px] lg:gap-12">
-        <RevealItem>
+      <div className="mt-8 grid gap-8 sm:mt-10 lg:grid-cols-[1fr_340px] lg:gap-12">
+        <Reveal>
           <div className="space-y-5 text-base leading-relaxed text-text-muted sm:text-lg">
             <p>{t("about.p1")}</p>
             <p>{t("about.p2")}</p>
           </div>
-        </RevealItem>
-        <RevealItem>
-          <div className="rounded-2xl border border-surface-border bg-surface-card p-6">
-            <GraduationCap size={22} className="text-primary" aria-hidden="true" />
-            <p className="mt-4 text-base font-medium leading-relaxed text-text-main">{t("about.school")}</p>
-            <p className="mt-2 font-mono text-xs uppercase tracking-[0.08em] text-text-muted">
-              {profile.location}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-surface-border pt-5">
-              {["Node.js", "TypeScript", "Flutter"].map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-medium text-text-main"
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="rounded-lg border border-surface-border bg-surface-card">
+            <dl>
+              {rows.map((row, i) => (
+                <div
+                  key={row.label}
+                  className={`px-6 py-4 ${i > 0 ? "border-t border-surface-border" : ""}`}
                 >
-                  {s}
-                </span>
+                  <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
+                    {row.label}
+                  </dt>
+                  <dd className="mt-1.5 text-base font-medium leading-snug text-text-main">{row.value}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
+            <p className="flex items-start gap-2 border-t border-surface-border px-6 py-4 text-sm text-text-muted">
+              <GraduationCap size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
+              {t("about.school")}
+            </p>
           </div>
-        </RevealItem>
-      </RevealStagger>
+        </Reveal>
+      </div>
     </section>
   );
 }

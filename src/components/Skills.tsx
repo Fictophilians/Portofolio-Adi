@@ -1,10 +1,11 @@
-import { Database, Hammer, MonitorSmartphone, Server, type LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import { Database, Hammer, MonitorSmartphone, Server } from "lucide-react";
 import { useI18n } from "../i18n";
 import { skillCategories } from "../data/skills";
-import LangTitle from "./ui/LangTitle";
-import { RevealItem, RevealStagger, SectionHeading } from "./motion/Reveal";
+import TechIcon from "./ui/TechIcon";
+import { Reveal, SectionHeading } from "./motion/Reveal";
 
-const ICONS: Record<string, LucideIcon> = {
+const ICONS: Record<string, ComponentType<{ size?: number; className?: string }>> = {
   backend: Server,
   frontend: MonitorSmartphone,
   database: Database,
@@ -13,21 +14,22 @@ const ICONS: Record<string, LucideIcon> = {
 
 export default function Skills() {
   const { t, lang } = useI18n();
+
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
-      <SectionHeading overline="Skills" title={<LangTitle k="skills.title" />} subtitle={t("skills.subtitle")} />
+      <SectionHeading method="GET" path="/skills" subtitle={t("skills.subtitle")} />
 
-      <RevealStagger className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2">
-        {skillCategories.map((cat) => {
+      <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2">
+        {skillCategories.map((cat, i) => {
           const Icon = ICONS[cat.id] ?? Hammer;
           return (
-            <RevealItem key={cat.id}>
-              <article className="h-full rounded-2xl border border-surface-border bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(20,20,25,0.08)]">
+            <Reveal key={cat.id} delay={Math.min(i * 0.08, 0.24)}>
+              <article className="h-full rounded-lg border border-surface-border bg-surface-card p-6 transition-colors duration-200 hover:border-primary/40">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-primary">
-                    <Icon size={19} aria-hidden="true" />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent-soft text-primary">
+                    <Icon size={17} aria-hidden="true" />
                   </span>
-                  <h3 className="font-display text-lg font-semibold tracking-tight text-text-main">
+                  <h3 className="font-mono text-sm font-medium uppercase tracking-[0.08em] text-text-main">
                     {cat.title[lang]}
                   </h3>
                 </div>
@@ -35,17 +37,18 @@ export default function Skills() {
                   {cat.skills.map((s) => (
                     <li
                       key={s}
-                      className="rounded-full border border-surface-border bg-bg-base px-3 py-1.5 text-sm font-medium text-text-main transition-colors duration-200 hover:border-primary/50 hover:text-primary"
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-bg-base px-2.5 py-1.5 font-mono text-[13px] text-text-main transition-colors duration-200 hover:border-primary/50"
                     >
+                      <TechIcon name={s} />
                       {s}
                     </li>
                   ))}
                 </ul>
               </article>
-            </RevealItem>
+            </Reveal>
           );
         })}
-      </RevealStagger>
+      </div>
     </section>
   );
 }

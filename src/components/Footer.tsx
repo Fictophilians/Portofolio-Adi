@@ -1,4 +1,3 @@
-import { ArrowUp } from "lucide-react";
 import { useI18n } from "../i18n";
 import { profile } from "../data/profile";
 
@@ -6,35 +5,79 @@ export default function Footer() {
   const { t } = useI18n();
   const year = new Date().getFullYear();
 
+  const workLinks = [
+    { label: "Projects", href: "#projects" },
+    { label: "Skills", href: "#skills" },
+    { label: "Certifications", href: "#certifications" },
+  ];
+
+  const socialLinks = [
+    { label: "GitHub", href: profile.github },
+    { label: "LinkedIn", href: profile.linkedin },
+    ...(profile.whatsapp ? [{ label: "WhatsApp", href: profile.whatsapp }] : []),
+  ];
+
+  const headingCls = "font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted";
+  const linkCls =
+    "inline-flex min-h-8 items-center font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary";
+
   return (
-    <footer className="relative overflow-hidden border-t border-surface-border">
-      <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+    <footer className="border-t border-surface-border">
+      <div className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div>
-            <p className="font-display text-lg font-semibold tracking-tight text-text-main">
-              {profile.name}
-              <span className="text-primary">.</span>
+            <p className="font-mono text-sm font-semibold uppercase tracking-[0.14em] text-text-main">
+              {profile.shortName} — Portofolio
             </p>
-            <p className="mt-1 text-sm text-text-muted">{t("footer.builtWith")}</p>
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.08em] text-text-muted">
+              ©{year} · {profile.location}
+            </p>
           </div>
-          <a
-            href="#home"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-surface-border bg-surface-card px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-text-main transition-all duration-200 hover:-translate-y-px hover:bg-accent-soft"
-          >
-            {t("footer.backToTop")}
-            <ArrowUp size={14} aria-hidden="true" />
-          </a>
+
+          <nav aria-label={t("footer.work")}>
+            <h2 className={headingCls}>{t("footer.work")}</h2>
+            <ul className="mt-3 space-y-1">
+              {workLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className={linkCls}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t("footer.social")}>
+            <h2 className={headingCls}>{t("footer.social")}</h2>
+            <ul className="mt-3 space-y-1">
+              {socialLinks.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noreferrer noopener" className={linkCls}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className={headingCls}>{t("footer.contactCol")}</h2>
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-3 inline-flex min-h-8 items-center break-all font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary"
+            >
+              {profile.email}
+            </a>
+          </div>
         </div>
 
-        <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted">
-          © {year} {profile.name} · {t("footer.rights")}
-        </p>
-      </div>
-
-      <div aria-hidden="true" className="pointer-events-none select-none px-2 pb-2">
-        <p className="halftone-word whitespace-nowrap text-center font-display text-[11.5vw] font-bold leading-[0.95] tracking-tight">
-          ADI SETIO
-        </p>
+        <div className="mt-12 flex items-center justify-end border-t border-surface-border pt-5">
+          <a
+            href="#home"
+            className="inline-flex min-h-10 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-text-main transition-colors duration-200 hover:text-primary"
+          >
+            {t("footer.backToTop")}
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

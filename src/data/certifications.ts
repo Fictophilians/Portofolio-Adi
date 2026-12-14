@@ -3,6 +3,7 @@ export type CertificationCategory = "Software Engineering" | "Data & AI" | "Prof
 export interface Certification {
   title: string;
   issuer: string;
+  /** Empty when the issue date is not shown on the certificate. */
   year: string;
   category: CertificationCategory;
   /** Verification URL (e.g. dicoding.com/certificates/XXXX). Fill when available. */
@@ -15,11 +16,12 @@ export interface Certification {
 /** Earned certificates only — never list one that has not been obtained. */
 export const certifications: Certification[] = [
   {
-    title: "Web Programming",
+    title: "Belajar Dasar Pemrograman Web",
     issuer: "Dicoding",
-    year: "2025",
+    year: "",
     category: "Software Engineering",
-    // link: add the dicoding.com/certificates/... URL when ready to publish.
+    image: "sertifikat_dicoding-dasar-pemrograman-web.webp",
+    // link: add the dicoding.com/certificates/... URL when available.
     context: {
       id: "Diraih saat membangun proyek D.N Biografi.",
       en: "Earned while building the D.N Biografi project.",

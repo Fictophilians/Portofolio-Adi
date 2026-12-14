@@ -1,42 +1,52 @@
 # Design — Portofolio Adi Setio Nugroho
 
-Referensi pola diambil dari portofolio Stefano (aras-SIGMA/Portofolio-stefano-2):
-struktur satu halaman, loader terminal, hero dua kolom, folder sertifikat, heatmap GitHub.
-Implementasi visualnya memakai sistem token sendiri di bawah ini — bukan salinan mentah.
+## Identitas: API Console + Blueprint
 
-## Arah visual
+Portofolio ini memakai bahasa dokumentasi API: section tampil sebagai endpoint
+(`GET /about`, `GET /projects`, `POST /contact`), status baris `200 OK`, dan latar
+grid blueprint. Struktur halamannya (one-page, proyek → repo GitHub, sertifikat,
+kontak) terinspirasi pola portfolio satu halaman, tetapi tanda tangan visualnya
+sengaja berbeda: tidak ada loader terminal panjang, kartu 3D tilt/holo, teks
+lipat-kertas, grid pointer interaktif, glow card, folder kaca, huruf-acak, atau
+wordmark halftone raksasa.
 
-- **Teknis dan tenang**: nuansa terminal/dokumentasi API, cocok untuk positioning backend.
-- **60-40-10**: 60% kanvas (`bg-base`), 30% permukaan (`surface-card`, border, chip), 10% aksen (`primary`).
-- Light mode default; dark mode membalik peran kanvas/permukaan. Transisi tema memakai View Transition (clip-path circle dari tombol switch).
+Tiga kemiripan yang **disengaja** atas permintaan pemilik: isi card About
+(NAMA/LOKASI/STATUS/FOKUS), logo brand di samping nama pada pill tech stack,
+dan layout footer empat kolom.
+
+## Komposisi
+
+- 60% kanvas (`bg-base`), 30% permukaan (`surface-card`, border, chip), 10% aksen (`primary`).
+- Sudut kotak: radius 3–8px untuk tombol, kartu, dan chip. Hairline lebih diutamakan daripada shadow.
+- Ukuran langkah spasi 4px; kontainer maks 1120px; jarak antar-section 56–80px.
 
 ## Tokens (`src/index.css`)
 
 | Token | Light | Dark | Peran |
 |---|---|---|---|
-| `--color-bg-base` | `#FAFAFA` | `#131316` | Latar halaman |
-| `--color-surface-card` | `#FFFFFF` | `#1C1C22` | Kartu & panel |
-| `--color-surface-border` | `#E6E6EA` | `#2E2E38` | Border & divider |
-| `--color-text-main` | `#141419` | `#F5F5F7` | Teks utama |
-| `--color-text-muted` | `#5E5E6B` | `#A6A6B2` | Teks sekunder |
-| `--color-primary` | `#1560BD` | `#4A90D9` | Aksen denim: CTA, link aktif, indikator |
-| `--color-accent-soft` | `#EEF2F7` | `#23232E` | Hover, chip, badge |
+| `--color-bg-base` | `#F7F7F4` | `#0E1013` | Latar halaman |
+| `--color-surface-card` | `#FFFFFF` | `#171A1F` | Kartu & panel |
+| `--color-surface-border` | `#E2E2D9` | `#262B33` | Border & divider |
+| `--color-text-main` | `#14161A` | `#F2F3F5` | Teks utama |
+| `--color-text-muted` | `#5C6068` | `#9AA3AF` | Teks sekunder |
+| `--color-primary` | `#2563EB` | `#6EA8FF` | Aksen signal blue |
+| `--color-accent-soft` | `#ECEFF5` | `#1E232B` | Hover & chip |
+| `--color-success` | `#2E7D46` | `#2E7D46` | Status selesai/terbuka |
 
-Font: Space Grotesk (display), Inter (body), JetBrains Mono (label mesin, 11–12px uppercase tracking 0.08em).
+Font: Archivo (display), Inter (body), JetBrains Mono (route/label/command).
+Logo tech stack memakai Simple Icons (warna brand asli; brand monokrom gelap
+menyesuaikan tema).
 
-Radius: card 16px (`rounded-2xl`), pill penuh untuk tombol/chip. Shadow hanya pada hover kartu.
+## Grammar gerak
 
-## Animasi
-
-- Loader log terminal, lalu hero masuk dengan stagger (nama, typewriter, tagline FoldText per kata, CTA, kartu profil).
-- `Reveal`: fade + translateY 24px sekali saat section masuk viewport.
-- Hero parallax via `useScroll` (dimatikan di mobile & reduced motion).
-- Judul section memakai efek huruf acak yang settle per karakter saat bahasa diganti.
-- Project card: glow mengikuti pointer; sertifikat: kertas-kertas folder menyebar saat hover.
-- Semua animasi menghormati `prefers-reduced-motion` (durasi dipaksa ~0, typewriter & parallax nonaktif).
+- Masuk section: fade + naik 18px, sekali, 420ms.
+- Hover: border menguat, panah/ikon bergeser 2px, kartu naik 1–2px. Tanpa parallax.
+- Loader: satu baris status `GET /portfolio — 200 OK` ±760ms.
+- Toggle tema: crossfade warna 180ms (tanpa view-transition circle).
+- `prefers-reduced-motion`: semua durasi dipaksa ~0; kursor berkedip dan loader dilewati.
 
 ## Aturan
 
-- Warna hanya lewat token semantik. Dilarang hex baru di komponen.
+- Warna hanya lewat token semantik; logo brand adalah satu-satunya pengecualian warna.
 - Teks ≥ 4.5:1, target sentuh ≥ 40px, focus ring selalu terlihat.
-- Konten di `src/data/`, komponen tidak boleh meng-hardcode nama/project.
+- Konten hanya di `src/data/`; sertifikat hanya yang sudah diraih.
