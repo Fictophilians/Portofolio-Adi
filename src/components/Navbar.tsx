@@ -25,6 +25,21 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile panel first, then scroll explicitly. Native anchor jumps
+  // racing the exit animation can be cancelled by scroll anchoring on mobile.
+  const goToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setOpen(false);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => {
+      document.getElementById(href.slice(1))?.scrollIntoView({
+        behavior: reduce ? "auto" : "smooth",
+        block: "start",
+      });
+      window.history.pushState(null, "", href);
+    }, 210);
+  };
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -143,7 +158,7 @@ export default function Navbar() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => goToSection(e, l.href)}
                     className="group flex min-h-11 items-center gap-3 rounded-md px-3 font-mono text-base text-text-main transition-colors duration-200 hover:bg-accent-soft"
                   >
                     <span className="text-primary transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
