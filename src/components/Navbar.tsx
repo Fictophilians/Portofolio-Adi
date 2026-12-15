@@ -31,7 +31,7 @@ export default function Navbar() {
         scrolled ? "border-surface-border bg-bg-base/90 backdrop-blur-md" : "border-surface-border/60 bg-bg-base/70 backdrop-blur-sm"
       }`}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
         <a
           href="#home"
           aria-label="Adi Setio Nugroho — portfolio"
@@ -42,11 +42,11 @@ export default function Navbar() {
             window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
             window.history.replaceState(null, "", window.location.pathname);
           }}
-          className="flex min-h-10 items-center gap-2 font-mono text-sm font-medium text-text-main"
+          className="flex min-h-10 min-w-0 items-center gap-2 font-mono text-sm font-medium text-text-main"
         >
-          <span className="text-success" aria-hidden="true">●</span>
-          <span aria-hidden="true">
-            Adi Setio<span className="text-text-muted">:~$</span>
+          <span className="shrink-0 text-success" aria-hidden="true">●</span>
+          <span aria-hidden="true" className="truncate">
+            Adi Setio<span className="hidden text-text-muted sm:inline">:~$</span>
           </span>
           <span aria-hidden="true" className="hidden text-text-muted sm:inline">/portfolio</span>
         </a>
@@ -65,7 +65,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <div
             role="group"
             aria-label="Language"
@@ -94,7 +94,7 @@ export default function Navbar() {
             aria-checked={theme === "dark"}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             onClick={toggle}
-            className="flex min-h-10 min-w-10 items-center justify-center rounded-md border border-surface-border bg-surface-card text-text-main transition-colors duration-200 hover:border-primary/50 hover:text-primary active:scale-[0.96]"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-surface-border bg-surface-card text-text-main transition-colors duration-200 hover:border-primary/50 hover:text-primary active:scale-[0.96]"
           >
             {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
           </button>
@@ -102,9 +102,10 @@ export default function Navbar() {
           <button
             type="button"
             aria-expanded={open}
+            aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="flex min-h-10 min-w-10 items-center justify-center rounded-md border border-surface-border bg-surface-card text-text-main lg:hidden"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-surface-border bg-surface-card text-text-main lg:hidden"
           >
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
