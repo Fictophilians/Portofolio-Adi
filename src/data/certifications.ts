@@ -27,6 +27,18 @@ export const certifications: Certification[] = [
       en: "Earned while building the D.N Biografi project.",
     },
   },
+  {
+    title: "Belajar Dasar Manajemen Proyek",
+    issuer: "Dicoding",
+    year: "",
+    category: "Professional Skills",
+    image: "sertifikat_dicoding-dasar-manajemen-proyek.webp",
+    // link: add the dicoding.com/certificates/... URL when available.
+    context: {
+      id: "Fondasi siklus hidup dan metodologi manajemen proyek.",
+      en: "Foundations of the project lifecycle and management methodologies.",
+    },
+  },
 ];
 
 /** Honest "in progress" list shown separately from earned certificates. */
