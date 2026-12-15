@@ -1,6 +1,7 @@
 node_modules
 dist
 docs/
+design.md
 .env
 .env.*
 !.env.example
