@@ -25,6 +25,22 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
@@ -121,6 +137,7 @@ export default function Navbar() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="overflow-hidden border-t border-surface-border bg-bg-base lg:hidden"
           >
+            <div id="mobile-nav" className="max-h-[calc(100dvh-4rem)] overflow-y-auto pb-[env(safe-area-inset-bottom)]">
             <ul className="space-y-1 px-4 py-3">
               {LINKS.map((l) => (
                 <li key={l.href}>
@@ -136,6 +153,7 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
