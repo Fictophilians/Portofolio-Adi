@@ -29,7 +29,7 @@ import {
 import { useTheme } from "../../theme";
 
 /** Brand marks that are near-black and would vanish on the dark canvas. */
-const DARK_MONO = new Set(["Next.js", "Express", "Vercel", "GitHub", "JWT Auth", "Netlify"]);
+const DARK_MONO = new Set(["Next.js", "Express", "Vercel", "GitHub", "JWT Auth", "JWT", "Netlify"]);
 
 const BRAND: Record<string, SimpleIcon> = {
   react: siReact,
@@ -58,11 +58,15 @@ const BRAND: Record<string, SimpleIcon> = {
   html: siHtml5,
   css: siCss,
   "jwt auth": siJsonwebtokens,
+  jwt: siJsonwebtokens,
 };
 
 const GENERIC: Record<string, LucideIcon> = {
   "rest api": ArrowLeftRight,
 };
+
+export const BRAND_ICONS = BRAND;
+export const GENERIC_ICONS = GENERIC;
 
 /** Brand logo shown beside a tech-stack pill label. Decorative; the text carries the name. */
 export default function TechIcon({ name, size = 14 }: { name: string; size?: number }) {
