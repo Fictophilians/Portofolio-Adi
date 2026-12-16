@@ -11,16 +11,10 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
   const updated = meta?.pushedAt ? meta.pushedAt.slice(0, 10) : null;
 
   return (
-    <Reveal delay={Math.min(index * 0.06, 0.3)} className="h-full">
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer noopener"
-        aria-label={`${project.name} — ${lang === "id" ? "buka repositori GitHub" : "open GitHub repository"}`}
-        className="group flex h-full flex-col rounded-lg border border-surface-border bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_10px_28px_rgba(20,22,26,0.08)]"
-      >
+    <Reveal delay={Math.min(index * 0.06, 0.3)} className="h-full min-w-0">
+      <article className="group relative flex h-full min-w-0 flex-col rounded-lg border border-surface-border bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_10px_28px_rgba(20,22,26,0.08)] has-[a:focus-visible]:border-primary has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary">
         <div className="flex items-center justify-between gap-3 font-mono text-xs text-text-muted">
-          <span>
+          <span className="min-w-0 truncate">
             <span className="tabular-nums text-primary">{String(index + 1).padStart(2, "0")}</span>
             <span aria-hidden="true"> — </span>
             {project.slug}
@@ -32,7 +26,20 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
           />
         </div>
 
-        <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-text-main">{project.name}</h3>
+        <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-text-main">
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-block min-h-6 after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none"
+          >
+            {project.name}
+            <span className="sr-only">
+              {" "}
+              — {lang === "id" ? "buka repositori GitHub" : "open GitHub repository"}
+            </span>
+          </a>
+        </h3>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted">
           {project.featured ? <span className="text-primary">{t("projects.featured")}</span> : null}
@@ -65,7 +72,7 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
             </li>
           ))}
         </ul>
-      </a>
+      </article>
     </Reveal>
   );
 }
@@ -79,13 +86,13 @@ export default function Projects() {
       <SectionHeading method="GET" path="/projects" subtitle={t("projects.subtitle")} />
 
       {loading ? (
-        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="h-60 animate-pulse rounded-lg bg-surface-card" />
           ))}
         </div>
       ) : (
-        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} meta={meta[p.slug]} />
           ))}

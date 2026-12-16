@@ -73,7 +73,7 @@ export default function IdentityCard({ status }: { status: string }) {
         </span>
       </div>
 
-      <h3 className="relative mt-5 font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</h3>
+      <p className="relative mt-5 font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</p>
       <p className="relative mt-1 text-sm text-text-muted">
         {profile.roles[0]} · <span className="font-mono">@{profile.username}</span>
       </p>
@@ -82,14 +82,14 @@ export default function IdentityCard({ status }: { status: string }) {
         {profile.location}
       </p>
 
-      <div className="relative mt-6 flex items-center gap-2 border-t border-surface-border pt-5">
+      <div className="relative mt-6 flex flex-wrap items-center gap-2 border-t border-surface-border pt-5">
         {socials.map(({ label, href, Icon }) => (
           <a
             key={label}
             href={href}
             {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : {})}
             aria-label={label}
-            className="flex min-h-10 min-w-10 items-center justify-center rounded-md border border-surface-border text-text-muted transition-all duration-200 hover:-translate-y-px hover:border-primary/50 hover:text-primary"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-surface-border text-text-muted transition-all duration-200 hover:-translate-y-px hover:border-primary/50 hover:text-primary"
           >
             <Icon size={17} aria-hidden="true" />
           </a>

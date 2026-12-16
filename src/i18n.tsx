@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 export type Lang = "id" | "en";
 
-const dict = {
+export const dict = {
   id: {
     "nav.about": "Tentang",
     "nav.projects": "Proyek",

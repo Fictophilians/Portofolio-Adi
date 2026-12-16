@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portofolio-adi-chi.vercel.app/sitemap.xml

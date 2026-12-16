@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0E1013"/>
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#232932" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#2563EB"/>
+
+  <text x="90" y="150" font-family="Courier New, monospace" font-size="26" fill="#7FB685">$ whoami</text>
+  <text x="88" y="248" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#F2F3F5">Adi Setio Nugroho</text>
+  <text x="90" y="312" font-family="Courier New, monospace" font-size="32" fill="#6EA8FF">&gt; Full-Stack &amp; Backend Developer</text>
+  <text x="90" y="392" font-family="Arial, sans-serif" font-size="26" fill="#9AA3AF">Depok, Jawa Barat · Open to Work</text>
+
+  <g font-family="Courier New, monospace" font-size="21">
+    <rect x="90" y="440" width="150" height="44" rx="6" fill="#171A1F" stroke="#2A313B"/>
+    <text x="165" y="469" text-anchor="middle" fill="#F2F3F5">Node.js</text>
+    <rect x="256" y="440" width="122" height="44" rx="6" fill="#171A1F" stroke="#2A313B"/>
+    <text x="317" y="469" text-anchor="middle" fill="#F2F3F5">React</text>
+    <rect x="394" y="440" width="172" height="44" rx="6" fill="#171A1F" stroke="#2A313B"/>
+    <text x="480" y="469" text-anchor="middle" fill="#F2F3F5">PostgreSQL</text>
+  </g>
+
+  <g font-family="Courier New, monospace" font-size="22">
+    <text x="90" y="565" fill="#6EA8FF">GET</text>
+    <text x="165" y="565" fill="#9AA3AF">/portfolio</text>
+    <text x="330" y="565" fill="#7FB685">200 OK</text>
+  </g>
+
+  <g>
+    <rect x="820" y="150" width="290" height="330" rx="10" fill="#171A1F" stroke="#2A313B"/>
+    <circle cx="855" cy="180" r="7" fill="#B4574E"/>
+    <circle cx="882" cy="180" r="7" fill="#C9A227"/>
+    <circle cx="909" cy="180" r="7" fill="#7FB685"/>
+    <text x="845" y="240" font-family="Courier New, monospace" font-size="20" fill="#9AA3AF">name:</text>
+    <text x="845" y="272" font-family="Courier New, monospace" font-size="20" fill="#F2F3F5">"Adi Setio Nugroho"</text>
+    <text x="845" y="322" font-family="Courier New, monospace" font-size="20" fill="#9AA3AF">stack:</text>
+    <text x="845" y="354" font-family="Courier New, monospace" font-size="20" fill="#F2F3F5">"node + react"</text>
+    <text x="845" y="404" font-family="Courier New, monospace" font-size="20" fill="#9AA3AF">status:</text>
+    <text x="845" y="436" font-family="Courier New, monospace" font-size="20" fill="#7FB685">"open to work"</text>
+  </g>
+</svg>

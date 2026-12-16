@@ -15,7 +15,7 @@
   --color-primary: #2563eb;
   --color-primary-contrast: #ffffff;
   --color-accent-soft: #eceff5;
-  --color-success: #2e7d46;
+  --color-success: #1f6e38;
   --color-warning: #9a6a00;
   --color-danger: #b3261e;
 
@@ -34,6 +34,7 @@
   --color-primary: #6ea8ff;
   --color-primary-contrast: #0b1220;
   --color-accent-soft: #1e232b;
+  --color-success: #4ade80;
 }
 
 html {

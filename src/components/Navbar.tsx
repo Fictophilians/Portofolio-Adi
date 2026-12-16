@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useI18n, type DictKey } from "../i18n";
@@ -17,6 +17,7 @@ export default function Navbar() {
   const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -43,7 +44,10 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      }
     };
     const onResize = () => {
       if (window.innerWidth >= 1024) setOpen(false);
@@ -65,7 +69,6 @@ export default function Navbar() {
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
         <a
           href="#home"
-          aria-label="Adi Setio Nugroho — portfolio"
           onClick={(e) => {
             e.preventDefault();
             setOpen(false);
@@ -76,10 +79,10 @@ export default function Navbar() {
           className="flex min-h-10 min-w-0 items-center gap-2 font-mono text-sm font-medium text-text-main"
         >
           <span className="shrink-0 text-success" aria-hidden="true">●</span>
-          <span aria-hidden="true" className="truncate">
-            Adi Setio<span className="hidden text-text-muted sm:inline">:~$</span>
+          <span className="truncate">
+            Adi Setio<span aria-hidden="true" className="hidden text-text-muted sm:inline">:~$</span>
           </span>
-          <span aria-hidden="true" className="hidden text-text-muted sm:inline">/portfolio</span>
+          <span className="hidden text-text-muted sm:inline">/portfolio</span>
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -108,7 +111,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`min-h-9 min-w-10 rounded-full px-3 uppercase transition-all duration-200 active:scale-[0.96] ${
+                className={`min-h-10 min-w-10 rounded-full px-3 uppercase transition-all duration-200 active:scale-[0.96] ${
                   lang === l
                     ? "bg-primary text-primary-contrast"
                     : "text-text-muted hover:text-text-main"
@@ -131,6 +134,7 @@ export default function Navbar() {
           </button>
 
           <button
+            ref={menuBtnRef}
             type="button"
             aria-expanded={open}
             aria-controls="mobile-nav"
