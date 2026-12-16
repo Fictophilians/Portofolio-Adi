@@ -1,13 +1,32 @@
 # Portofolio — Adi Setio Nugroho
 
-Website portofolio satu halaman: Full-Stack & Backend Developer dari Depok.
-Dibangun dengan Vite + React 19 + TypeScript + Tailwind CSS v4, animasi Framer Motion.
+[![React](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+
+**Live:** [portofolio-adi-chi.vercel.app](https://portofolio-adi-chi.vercel.app)
+
+Website portofolio satu halaman milik Adi Setio Nugroho — Full-Stack & Backend Developer
+dari Depok, Jawa Barat. Menyajikan profil, project pilihan (klik langsung ke repo GitHub),
+keahlian dengan logo brand, sertifikat, dan kontak.
+
+## Fitur
+
+- **Dwibahasa ID/EN** dengan toggle pill; seluruh antarmuka (termasuk label endpoint) diterjemahkan.
+- **Dark/light mode** persisted di `localStorage`, default mengikuti tersimpan terakhir.
+- Section bergaya dokumentasi API: header endpoint (`GET /projects`, `POST /contact`) dengan status `200 OK`.
+- Hero interaktif: typewriter peran, spotlight mengikuti kursor di atas grid blueprint, kartu identitas dengan tilt kalem.
+- Metadata project (bahasa, star) diperkaya live dari GitHub API dengan fallback data statis.
+- SEO dasar: Open Graph/Twitter Card, `sitemap.xml`, `robots.txt`, dan structured data `Person` (JSON-LD).
 
 ## Menjalankan
 
+Persyaratan: Node.js 20+.
+
 ```bash
 npm install
-npm run dev      # development
+npm run dev      # development (http://localhost:5173)
 npm run build    # production build (tsc + vite)
 npm run preview  # preview hasil build
 ```
@@ -29,12 +48,30 @@ Catatan konten:
 - **Sertifikat Dicoding**: gambar sertifikat sudah termasuk di `src/assets/`. Tambahkan `link` verifikasi (`dicoding.com/certificates/...`) di `certifications.ts` kalau nanti tersedia.
 - **WhatsApp**: sudah terisi di `profile.ts` dan tampil di section kontak (layout 2×2) serta footer.
 
+## Struktur
+
+```text
+src/
+├── components/   # Navbar, Hero, About, Projects, Skills, Certifications, Contact, Footer, Loader
+│   ├── motion/   # Reveal + heading section ala endpoint
+│   └── ui/       # IdentityCard, TechIcon (logo brand Simple Icons), InteractiveGrid
+├── data/         # profile, projects, skills, certifications
+├── github.ts     # enrichment metadata repo dari GitHub API (dengan fallback)
+├── hooks.ts      # prefersReducedMotion, useTypewriter, useIsMobile
+├── i18n.tsx      # kamus ID/EN + context bahasa
+└── theme.tsx     # context tema light/dark
+```
+
 ## Desain
 
-Token visual ada di `src/index.css` (`@theme` Tailwind v4) dan didokumentasikan di `design.md`:
-identitas API Console + blueprint — kanvas paper `#F7F7F4`/obsidian `#0E1013`, aksen signal blue
-`#2563EB`, font Archivo (display), Inter (body), JetBrains Mono (route/label).
+Identitas visualnya **API Console + blueprint**: section tampil sebagai endpoint API,
+latar grid blueprint, tombol kotak gaya bracket, dan label mono ala terminal.
+Token visual ada di `src/index.css` (`@theme` Tailwind v4): kanvas paper `#F7F7F4` /
+obsidian `#0E1013`, aksen signal blue `#2563EB`, font Archivo (display), Inter (body),
+JetBrains Mono (route/label).
 
 ## Deploy
 
-Repo ini adalah SPA statis — deploy ke Vercel langsung dari root repo (config di `vercel.json`).
+Repo ini adalah SPA statis. Production di-deploy ke Vercel dari branch `main`
+(push ke `main` ter-deploy otomatis); pekerjaan baru dikerjakan di branch `develop`
+lalu di-PR ke `main`. Konfigurasi di `vercel.json`.
