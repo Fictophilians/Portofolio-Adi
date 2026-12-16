@@ -88,8 +88,8 @@ export default function Hero() {
             <motion.p
               {...enter(0.2)}
               className="mt-4 h-7 font-mono text-base text-primary"
-              aria-label={profile.roles.join(", ")}
             >
+              <span className="sr-only">{profile.roles.join(", ")}</span>
               <span aria-hidden="true">
                 <span className="text-text-muted">&gt; </span>
                 {typed}

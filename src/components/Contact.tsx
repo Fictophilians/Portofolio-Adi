@@ -28,23 +28,25 @@ export default function Contact() {
       <SectionHeading method="POST" path="/contact" subtitle={t("contact.subtitle")} />
 
       <Reveal className="mt-8 sm:mt-10">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {channels.map(({ label, method, value, href, Icon }) => (
             <a
               key={label}
               href={href}
               {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-              aria-label={`${label}: ${value}`}
-              className="group flex min-h-[76px] items-center gap-4 rounded-lg border border-surface-border bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50"
+              className="group flex min-h-[76px] min-w-0 items-center gap-4 rounded-lg border border-surface-border bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-accent-soft text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-contrast">
                 <Icon size={19} aria-hidden="true" />
               </span>
-              <span className="min-w-0">
+              <span className="min-w-0 flex-1">
                 <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted">
                   <span className={method === "POST" ? "text-success" : "text-primary"}>{method}</span> /{label.toLowerCase()}
                 </span>
-                <span className="block truncate text-sm font-medium text-text-main">{value}</span>
+                <span className="block truncate text-sm font-medium text-text-main">
+                  <span className="sr-only">{label}: </span>
+                  {value}
+                </span>
               </span>
             </a>
           ))}

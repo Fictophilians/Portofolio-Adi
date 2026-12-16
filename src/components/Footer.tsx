@@ -19,7 +19,7 @@ export default function Footer() {
 
   const headingCls = "font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted";
   const linkCls =
-    "inline-flex min-h-8 items-center font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary";
+    "inline-flex min-h-10 items-center font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary";
 
   return (
     <footer className="border-t border-surface-border">
@@ -62,7 +62,7 @@ export default function Footer() {
             <h2 className={headingCls}>{t("footer.contactCol")}</h2>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-3 inline-flex min-h-8 items-center break-all font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary"
+              className="mt-3 inline-flex min-h-10 items-center break-all font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary"
             >
               {profile.email}
             </a>

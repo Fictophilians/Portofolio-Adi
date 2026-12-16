@@ -8,6 +8,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (prefersReducedMotion()) {
+      setLeaving(true);
       onDone();
       return;
     }
