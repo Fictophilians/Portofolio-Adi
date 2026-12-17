@@ -4,6 +4,7 @@ import { profile } from "../data/profile";
 import { useI18n } from "../i18n";
 import { prefersReducedMotion, useTypewriter } from "../hooks";
 import IdentityCard from "./ui/IdentityCard";
+import LangFade from "./ui/LangFade";
 
 const enter = (delay: number) => ({
   initial: { opacity: 0, y: 14 },
@@ -98,7 +99,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.p {...enter(0.28)} className="mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
-              {t("hero.tagline")}
+              <LangFade text={t("hero.tagline")} />
             </motion.p>
 
             <motion.div {...enter(0.36)} className="mt-8 flex flex-wrap items-center gap-3">
@@ -107,7 +108,7 @@ export default function Hero() {
                 className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-3 font-mono text-sm font-medium text-primary-contrast transition-all duration-200 hover:-translate-y-px active:scale-[0.98]"
               >
                 <span aria-hidden="true" className="mr-1.5 opacity-70">[</span>
-                {t("hero.viewProjects")}
+                <LangFade text={t("hero.viewProjects")} />
                 <span aria-hidden="true" className="ml-1.5 opacity-70">]</span>
               </a>
               <a
@@ -115,13 +116,13 @@ export default function Hero() {
                 className="inline-flex min-h-11 items-center rounded-md border border-surface-border bg-surface-card px-5 py-3 font-mono text-sm font-medium text-text-main transition-all duration-200 hover:border-primary/50 hover:text-primary active:scale-[0.98]"
               >
                 <span aria-hidden="true" className="mr-1.5 opacity-70">[</span>
-                {t("hero.contactMe")}
+                <LangFade text={t("hero.contactMe")} />
                 <span aria-hidden="true" className="ml-1.5 opacity-70">]</span>
               </a>
             </motion.div>
 
             <motion.p {...enter(0.44)} className="mt-8 font-mono text-xs uppercase tracking-[0.08em] text-text-muted">
-              {profile.location} · {t("hero.statusFull")}
+              {profile.location} · <LangFade text={t("hero.statusFull")} />
             </motion.p>
           </div>
 

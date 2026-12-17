@@ -1,5 +1,6 @@
 import { useI18n } from "../i18n";
 import { profile } from "../data/profile";
+import LangFade from "./ui/LangFade";
 
 export default function Footer() {
   const { t } = useI18n();
@@ -35,7 +36,9 @@ export default function Footer() {
           </div>
 
           <nav aria-label={t("footer.work")}>
-            <h2 className={headingCls}>{t("footer.work")}</h2>
+            <h2 className={headingCls}>
+              <LangFade text={t("footer.work")} />
+            </h2>
             <ul className="mt-3 space-y-1">
               {workLinks.map((l) => (
                 <li key={l.href}>
@@ -46,7 +49,9 @@ export default function Footer() {
           </nav>
 
           <nav aria-label={t("footer.social")}>
-            <h2 className={headingCls}>{t("footer.social")}</h2>
+            <h2 className={headingCls}>
+              <LangFade text={t("footer.social")} />
+            </h2>
             <ul className="mt-3 space-y-1">
               {socialLinks.map((l) => (
                 <li key={l.label}>
@@ -59,7 +64,9 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h2 className={headingCls}>{t("footer.contactCol")}</h2>
+            <h2 className={headingCls}>
+              <LangFade text={t("footer.contactCol")} />
+            </h2>
             <a
               href={`mailto:${profile.email}`}
               className="mt-3 inline-flex min-h-10 items-center break-all font-mono text-[13px] uppercase tracking-[0.08em] text-text-main transition-colors duration-200 hover:text-primary"
@@ -74,7 +81,7 @@ export default function Footer() {
             href="#home"
             className="inline-flex min-h-10 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-text-main transition-colors duration-200 hover:text-primary"
           >
-            {t("footer.backToTop")}
+            <LangFade text={t("footer.backToTop")} />
             <span aria-hidden="true">↑</span>
           </a>
         </div>

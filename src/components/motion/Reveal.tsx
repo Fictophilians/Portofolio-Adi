@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import LangFade from "../ui/LangFade";
 
 export function Reveal({
   children,
@@ -48,7 +49,11 @@ export function SectionHeading({
               →
             </span>
           </h2>
-          {subtitle ? <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">{subtitle}</p> : null}
+          {subtitle ? (
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+              <LangFade text={subtitle} />
+            </p>
+          ) : null}
         </div>
         <span className="hidden shrink-0 font-mono text-xs tabular-nums text-text-muted sm:block" aria-hidden="true">
           200 OK

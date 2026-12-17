@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useI18n, type DictKey } from "../i18n";
 import { useTheme } from "../theme";
+import LangFade from "./ui/LangFade";
 
 const LINKS: { href: string; path: string; key: DictKey }[] = [
   { href: "#about", path: "/about", key: "nav.about" },
@@ -167,7 +168,9 @@ export default function Navbar() {
                   >
                     <span className="text-primary transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
                     {l.path}
-                    <span className="text-sm text-text-muted">— {t(l.key)}</span>
+                    <span className="text-sm text-text-muted">
+                      — <LangFade text={t(l.key)} />
+                    </span>
                   </a>
                 </li>
               ))}
