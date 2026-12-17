@@ -3,6 +3,7 @@ import { useI18n } from "../i18n";
 import { projects, type Project } from "../data/projects";
 import { repoUrl, useProjectMeta, type RepoMeta } from "../github";
 import TechIcon from "./ui/TechIcon";
+import LangFade from "./ui/LangFade";
 import { Reveal, SectionHeading } from "./motion/Reveal";
 
 function ProjectCard({ project, index, meta }: { project: Project; index: number; meta?: RepoMeta }) {
@@ -59,7 +60,9 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
           {updated ? <span className="tabular-nums">{updated}</span> : null}
         </div>
 
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-text-muted">{project.description[lang]}</p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-text-muted">
+        <LangFade text={project.description[lang]} />
+      </p>
 
         <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-surface-border pt-4" aria-label={`${project.name} stack`}>
           {project.stack.map((s) => (

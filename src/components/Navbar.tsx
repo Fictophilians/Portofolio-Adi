@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useI18n, type DictKey } from "../i18n";
 import { useTheme } from "../theme";
+import LangFade from "./ui/LangFade";
 
 const LINKS: { href: string; path: string; key: DictKey }[] = [
   { href: "#about", path: "/about", key: "nav.about" },
@@ -111,13 +112,18 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`min-h-10 min-w-10 rounded-full px-3 uppercase transition-all duration-200 active:scale-[0.96] ${
-                  lang === l
-                    ? "bg-primary text-primary-contrast"
-                    : "text-text-muted hover:text-text-main"
+                className={`relative min-h-10 min-w-10 rounded-full px-3 uppercase transition-colors duration-200 active:scale-[0.96] ${
+                  lang === l ? "text-primary-contrast" : "text-text-muted hover:text-text-main"
                 }`}
               >
-                {l}
+                {lang === l && (
+                  <motion.span
+                    layoutId="lang-pill"
+                    className="absolute inset-0 rounded-full bg-primary"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative z-10">{l}</span>
               </button>
             ))}
           </div>
@@ -167,7 +173,9 @@ export default function Navbar() {
                   >
                     <span className="text-primary transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
                     {l.path}
-                    <span className="text-sm text-text-muted">— {t(l.key)}</span>
+                    <span className="text-sm text-text-muted">
+                      — <LangFade text={t(l.key)} />
+                    </span>
                   </a>
                 </li>
               ))}

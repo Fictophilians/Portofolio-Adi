@@ -2,6 +2,7 @@ import { BadgeCheck, Clock3, ExternalLink } from "lucide-react";
 import { useI18n } from "../i18n";
 import { certifications, certificationTargets } from "../data/certifications";
 import { Reveal, SectionHeading } from "./motion/Reveal";
+import LangFade from "./ui/LangFade";
 
 const certImages = import.meta.glob("../assets/sertifikat_*.webp", { eager: true, import: "default" }) as Record<
   string,
@@ -39,7 +40,7 @@ export default function Certifications() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-sm border border-success/40 bg-success/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-success">
                       <BadgeCheck size={13} aria-hidden="true" />
-                      {t("certs.completed")}
+                      <LangFade text={t("certs.completed")} />
                     </span>
                     <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted">
                       {c.category}
@@ -49,7 +50,9 @@ export default function Certifications() {
 
                   <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-text-main">{c.title}</h3>
                   <p className="mt-1 font-mono text-sm text-text-muted">{c.issuer}</p>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">{c.context[lang]}</p>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">
+                    <LangFade text={c.context[lang]} />
+                  </p>
 
                   {c.link ? (
                     <a
