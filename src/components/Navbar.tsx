@@ -112,13 +112,18 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`min-h-10 min-w-10 rounded-full px-3 uppercase transition-all duration-200 active:scale-[0.96] ${
-                  lang === l
-                    ? "bg-primary text-primary-contrast"
-                    : "text-text-muted hover:text-text-main"
+                className={`relative min-h-10 min-w-10 rounded-full px-3 uppercase transition-colors duration-200 active:scale-[0.96] ${
+                  lang === l ? "text-primary-contrast" : "text-text-muted hover:text-text-main"
                 }`}
               >
-                {l}
+                {lang === l && (
+                  <motion.span
+                    layoutId="lang-pill"
+                    className="absolute inset-0 rounded-full bg-primary"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative z-10">{l}</span>
               </button>
             ))}
           </div>
