@@ -84,12 +84,21 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
 export default function Projects() {
   const { t } = useI18n();
   const { meta, loading } = useProjectMeta(projects);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string[]>([]);
 
   const stacks = [...new Set(projects.flatMap((p) => p.stack))];
   const filtered = projects
     .map((project, index) => ({ project, index }))
-    .filter(({ project }) => selected === null || project.stack.includes(selected));
+    .filter(
+      ({ project }) =>
+        selected.length === 0 || project.stack.some((stack) => selected.includes(stack)),
+    );
+
+  const toggleStack = (stack: string) => {
+    setSelected((prev) =>
+      prev.includes(stack) ? prev.filter((s) => s !== stack) : [...prev, stack],
+    );
+  };
 
   const chipClass = (active: boolean) =>
     `inline-flex min-h-10 items-center rounded-sm border px-3 font-mono text-xs font-medium transition-all duration-200 active:scale-[0.97] ${
@@ -105,9 +114,9 @@ export default function Projects() {
       <div role="group" aria-label={t("projects.filterLabel")} className="mt-6 flex flex-wrap gap-2">
         <button
           type="button"
-          aria-pressed={selected === null}
-          onClick={() => setSelected(null)}
-          className={chipClass(selected === null)}
+          aria-pressed={selected.length === 0}
+          onClick={() => setSelected([])}
+          className={chipClass(selected.length === 0)}
         >
           {t("projects.filterAll")}
         </button>
@@ -115,9 +124,9 @@ export default function Projects() {
           <button
             key={stack}
             type="button"
-            aria-pressed={selected === stack}
-            onClick={() => setSelected(stack)}
-            className={chipClass(selected === stack)}
+            aria-pressed={selected.includes(stack)}
+            onClick={() => toggleStack(stack)}
+            className={chipClass(selected.includes(stack))}
           >
             {stack}
           </button>
