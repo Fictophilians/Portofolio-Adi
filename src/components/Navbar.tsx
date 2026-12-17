@@ -18,13 +18,38 @@ export default function Navbar() {
   const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
+    );
+    for (const link of LINKS) {
+      const el = document.getElementById(link.href.slice(1));
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
   }, []);
 
   // Close the mobile panel first, then scroll explicitly. Native anchor jumps
@@ -91,7 +116,10 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="relative inline-flex min-h-10 items-center rounded-md px-3 font-mono text-[13px] text-text-muted transition-colors duration-300 hover:bg-accent-soft hover:text-primary after:absolute after:inset-x-3 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
+              aria-current={activeId === l.href.slice(1) ? "location" : undefined}
+              className={`relative inline-flex min-h-10 items-center rounded-md px-3 font-mono text-[13px] transition-colors duration-300 hover:bg-accent-soft hover:text-primary after:absolute after:inset-x-3 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 ${
+                activeId === l.href.slice(1) ? "text-primary after:scale-x-100" : "text-text-muted"
+              }`}
             >
               <span aria-hidden="true" className="text-primary/70">/</span>
               {l.path.slice(1)}
@@ -153,6 +181,12 @@ export default function Navbar() {
         </div>
       </nav>
 
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-primary"
+      />
+
       <AnimatePresence>
         {open && (
           <motion.div
@@ -168,8 +202,11 @@ export default function Navbar() {
                 <li key={l.href}>
                   <a
                     href={l.href}
+                    aria-current={activeId === l.href.slice(1) ? "location" : undefined}
                     onClick={(e) => goToSection(e, l.href)}
-                    className="group flex min-h-11 items-center gap-3 rounded-md px-3 font-mono text-base text-text-main transition-colors duration-200 hover:bg-accent-soft"
+                    className={`group flex min-h-11 items-center gap-3 rounded-md px-3 font-mono text-base transition-colors duration-200 hover:bg-accent-soft ${
+                      activeId === l.href.slice(1) ? "text-primary" : "text-text-main"
+                    }`}
                   >
                     <span className="text-primary transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
                     {l.path}

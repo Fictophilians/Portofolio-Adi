@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Star, Users } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projects, type Project } from "../data/projects";
@@ -83,10 +84,54 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
 export default function Projects() {
   const { t } = useI18n();
   const { meta, loading } = useProjectMeta(projects);
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const stacks = [...new Set(projects.flatMap((p) => p.stack))];
+  const filtered = projects
+    .map((project, index) => ({ project, index }))
+    .filter(
+      ({ project }) =>
+        selected.length === 0 || project.stack.some((stack) => selected.includes(stack)),
+    );
+
+  const toggleStack = (stack: string) => {
+    setSelected((prev) =>
+      prev.includes(stack) ? prev.filter((s) => s !== stack) : [...prev, stack],
+    );
+  };
+
+  const chipClass = (active: boolean) =>
+    `inline-flex min-h-10 items-center rounded-sm border px-3 font-mono text-xs font-medium transition-all duration-200 active:scale-[0.97] ${
+      active
+        ? "border-primary bg-primary text-primary-contrast"
+        : "border-surface-border bg-surface-card text-text-muted hover:border-primary/50 hover:text-text-main"
+    }`;
 
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
       <SectionHeading method="GET" path="/projects" subtitle={t("projects.subtitle")} />
+
+      <div role="group" aria-label={t("projects.filterLabel")} className="mt-6 flex flex-wrap gap-2">
+        <button
+          type="button"
+          aria-pressed={selected.length === 0}
+          onClick={() => setSelected([])}
+          className={chipClass(selected.length === 0)}
+        >
+          {t("projects.filterAll")}
+        </button>
+        {stacks.map((stack) => (
+          <button
+            key={stack}
+            type="button"
+            aria-pressed={selected.includes(stack)}
+            onClick={() => toggleStack(stack)}
+            className={chipClass(selected.includes(stack))}
+          >
+            {stack}
+          </button>
+        ))}
+      </div>
 
       {loading ? (
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
@@ -95,9 +140,9 @@ export default function Projects() {
           ))}
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} meta={meta[p.slug]} />
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map(({ project, index }) => (
+            <ProjectCard key={project.slug} project={project} index={index} meta={meta[project.slug]} />
           ))}
         </div>
       )}
