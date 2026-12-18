@@ -67,4 +67,14 @@ export const projects: Project[] = [
     repo: "https://github.com/aras-SIGMA/Dinely",
     collaboration: true,
   },
+  {
+    name: "D.N Biografi",
+    description: {
+      id: "Website profil biografis D.N. Aidit — tokoh politik Indonesia — dengan section biografi, kiprah politik, pemikiran, dan galeri foto. Proyek inilah yang mengantarkan sertifikat Dicoding Belajar Dasar Pemrograman Web saya.",
+      en: "A biographical profile website about D.N. Aidit, an Indonesian political figure, with sections on his biography, political career, ideology, and photo gallery. The project behind my Dicoding Belajar Dasar Pemrograman Web certificate.",
+    },
+    stack: ["HTML", "CSS"],
+    slug: "Fictophilians/D.N-Biografi",
+    repo: "https://github.com/Fictophilians/D.N-Biografi",
+  },
 ];
