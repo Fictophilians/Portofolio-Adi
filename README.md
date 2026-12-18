@@ -20,6 +20,15 @@ keahlian dengan logo brand, sertifikat, dan kontak.
 - Metadata project (bahasa, star) diperkaya live dari GitHub API dengan fallback data statis.
 - SEO dasar: Open Graph/Twitter Card, `sitemap.xml`, `robots.txt`, dan structured data `Person` (JSON-LD).
 
+## Proyek Pilihan
+
+- [DevHunter](https://github.com/Fictophilians/DevHunter) — pelacak lamaran kerja/magang (TypeScript, React, Express, PostgreSQL)
+- [FadeIn](https://github.com/Fictophilians/FadeIn) — sistem booking barbershop, REST API + Flutter (Express, MySQL, JWT)
+- [Bloggerist](https://github.com/Fictophilians/BlogApp-Bloggerist) — aplikasi blog mobile Flutter dengan backend Express terpisah
+- [NOIR](https://github.com/Fictophilians/PROJEK-UJI-LEVEL-NOIR) — pengalaman belanja online modern (HTML, CSS, JavaScript)
+- [Dinely](https://github.com/aras-SIGMA/Dinely) — aplikasi pemesanan makanan Svelte (kolaborasi)
+- [D.N Biografi](https://github.com/Fictophilians/D.N-Biografi) — website profil biografis D.N. Aidit (HTML, CSS)
+
 ## Menjalankan
 
 Persyaratan: Node.js 20+.
