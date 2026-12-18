@@ -38,10 +38,6 @@ export default function Certifications() {
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-success/40 bg-success/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-success">
-                      <BadgeCheck size={13} aria-hidden="true" />
-                      <LangFade text={t("certs.completed")} />
-                    </span>
                     <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted">
                       {c.category}
                       {c.year ? ` · ${c.year}` : ""}
