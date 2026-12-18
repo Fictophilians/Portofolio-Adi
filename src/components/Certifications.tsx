@@ -1,6 +1,6 @@
-import { BadgeCheck, Clock3, ExternalLink } from "lucide-react";
+import { BadgeCheck, ExternalLink } from "lucide-react";
 import { useI18n } from "../i18n";
-import { certifications, certificationTargets } from "../data/certifications";
+import { certifications } from "../data/certifications";
 import { Reveal, SectionHeading } from "./motion/Reveal";
 import LangFade from "./ui/LangFade";
 
@@ -72,27 +72,6 @@ export default function Certifications() {
           );
         })}
       </div>
-
-      <Reveal className="mt-10">
-        <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-text-muted">
-          <span className="text-success">PENDING</span> /certificates
-        </h3>
-        <p className="mt-2 max-w-2xl text-sm text-text-muted">{t("certs.inProgressNote")}</p>
-        <ul className="mt-4 flex flex-wrap gap-2.5">
-          {certificationTargets.map((c) => (
-            <li
-              key={`${c.issuer}-${c.title}`}
-              className="inline-flex items-center gap-2 rounded-sm border border-dashed border-surface-border bg-surface-card px-3.5 py-2 text-sm text-text-muted"
-            >
-              <Clock3 size={14} aria-hidden="true" className="text-primary" />
-              <span>
-                {c.title} <span className="font-mono text-xs">· {c.issuer}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="sr-only">{t("certs.inProgress")}</p>
-      </Reveal>
     </section>
   );
 }

@@ -40,11 +40,3 @@ export const certifications: Certification[] = [
     },
   },
 ];
-
-/** Honest "in progress" list shown separately from earned certificates. */
-export const certificationTargets: { title: string; issuer: string }[] = [
-  { title: "SQL (Basic)", issuer: "HackerRank" },
-  { title: "JavaScript (Basic)", issuer: "HackerRank" },
-  { title: "Intro to SQL", issuer: "Kaggle" },
-  { title: "JavaScript Algorithms & Data Structures", issuer: "freeCodeCamp" },
-];
