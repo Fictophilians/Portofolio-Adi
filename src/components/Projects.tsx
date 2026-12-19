@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Star, Users } from "lucide-react";
+import { ArrowUpRight, Search, Star, Users } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projects, type Project } from "../data/projects";
 import { repoUrl, useProjectMeta, type RepoMeta } from "../github";
@@ -82,17 +82,24 @@ function ProjectCard({ project, index, meta }: { project: Project; index: number
 }
 
 export default function Projects() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { meta, loading } = useProjectMeta(projects);
   const [selected, setSelected] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
 
   const stacks = [...new Set(projects.flatMap((p) => p.stack))];
+  const normalizedQuery = query.trim().toLowerCase();
   const filtered = projects
     .map((project, index) => ({ project, index }))
-    .filter(
-      ({ project }) =>
-        selected.length === 0 || project.stack.some((stack) => selected.includes(stack)),
-    );
+    .filter(({ project }) => {
+      const matchesStack =
+        selected.length === 0 || project.stack.some((stack) => selected.includes(stack));
+      const haystack = [project.name, project.description[lang], project.slug, ...project.stack]
+        .join(" ")
+        .toLowerCase();
+      const matchesQuery = normalizedQuery === "" || haystack.includes(normalizedQuery);
+      return matchesStack && matchesQuery;
+    });
 
   const toggleStack = (stack: string) => {
     setSelected((prev) =>
@@ -111,7 +118,23 @@ export default function Projects() {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
       <SectionHeading method="GET" path="/projects" subtitle={t("projects.subtitle")} />
 
-      <div role="group" aria-label={t("projects.filterLabel")} className="mt-6 flex flex-wrap gap-2">
+      <div className="relative mt-6 max-w-sm">
+        <Search
+          size={16}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label={t("projects.searchLabel")}
+          placeholder={t("projects.searchPlaceholder")}
+          className="min-h-10 w-full rounded-sm border border-surface-border bg-surface-card py-2 pl-9 pr-3 font-mono text-sm text-text-main placeholder:text-text-muted"
+        />
+      </div>
+
+      <div role="group" aria-label={t("projects.filterLabel")} className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           aria-pressed={selected.length === 0}
@@ -139,6 +162,13 @@ export default function Projects() {
             <div key={i} className="h-60 animate-pulse rounded-lg bg-surface-card" />
           ))}
         </div>
+      ) : filtered.length === 0 ? (
+        <p
+          role="status"
+          className="mt-8 rounded-lg border border-dashed border-surface-border p-8 text-center text-sm text-text-muted sm:mt-6"
+        >
+          {t("projects.noResults")}
+        </p>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map(({ project, index }) => (
