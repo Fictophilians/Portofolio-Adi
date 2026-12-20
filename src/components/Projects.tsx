@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Search, Star, Users } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projects, type Project } from "../data/projects";
@@ -86,6 +86,24 @@ export default function Projects() {
   const { meta, loading } = useProjectMeta(projects);
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // "/" jumps to project search from anywhere except form fields.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || target?.isContentEditable) {
+        return;
+      }
+      e.preventDefault();
+      searchRef.current?.focus();
+      searchRef.current?.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const stacks = [...new Set(projects.flatMap((p) => p.stack))];
   const normalizedQuery = query.trim().toLowerCase();
@@ -125,13 +143,28 @@ export default function Projects() {
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
         />
         <input
+          ref={searchRef}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setQuery("");
+              e.currentTarget.blur();
+            }
+          }}
           aria-label={t("projects.searchLabel")}
           placeholder={t("projects.searchPlaceholder")}
-          className="min-h-10 w-full rounded-sm border border-surface-border bg-surface-card py-2 pl-9 pr-3 font-mono text-sm text-text-main placeholder:text-text-muted"
+          className="min-h-10 w-full rounded-sm border border-surface-border bg-surface-card py-2 pl-9 pr-10 font-mono text-sm text-text-main placeholder:text-text-muted"
         />
+        {query === "" ? (
+          <kbd
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-surface-border bg-bg-base px-1.5 py-0.5 font-mono text-xs text-text-muted"
+          >
+            /
+          </kbd>
+        ) : null}
       </div>
 
       <div role="group" aria-label={t("projects.filterLabel")} className="mt-3 flex flex-wrap gap-2">
