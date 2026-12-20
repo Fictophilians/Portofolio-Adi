@@ -1,12 +1,23 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import Certifications from "./components/Certifications";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+
+// Below-the-fold sections load as separate chunks; above-the-fold stays eager.
+const Skills = lazy(() => import("./components/Skills"));
+const Certifications = lazy(() => import("./components/Certifications"));
+const Contact = lazy(() => import("./components/Contact"));
+
+function SectionSkeleton({ className }: { className: string }) {
+  return (
+    <div aria-hidden="true" className={`mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 ${className}`}>
+      <div className="h-8 w-56 animate-pulse rounded bg-accent-soft" />
+      <div className="mt-6 h-40 animate-pulse rounded-lg bg-surface-card" />
+    </div>
+  );
+}
 import Loader from "./components/Loader";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { LangProvider } from "./i18n";
@@ -35,9 +46,15 @@ export default function App() {
                 <Hero />
                 <About />
                 <Projects />
-                <Skills />
-                <Certifications />
-                <Contact />
+                <Suspense fallback={<SectionSkeleton className="min-h-[430px]" />}>
+                  <Skills />
+                </Suspense>
+                <Suspense fallback={<SectionSkeleton className="min-h-[560px]" />}>
+                  <Certifications />
+                </Suspense>
+                <Suspense fallback={<SectionSkeleton className="min-h-[360px]" />}>
+                  <Contact />
+                </Suspense>
               </main>
               <Footer />
             </ErrorBoundary>

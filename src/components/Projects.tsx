@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Search, Star, Users } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projects, type Project } from "../data/projects";
@@ -86,6 +86,25 @@ export default function Projects() {
   const { meta, loading } = useProjectMeta(projects);
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
+  const [sortMode, setSortMode] = useState<"updated" | "name" | "stars">("updated");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // "/" jumps to project search from anywhere except form fields.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || target?.isContentEditable) {
+        return;
+      }
+      e.preventDefault();
+      searchRef.current?.focus();
+      searchRef.current?.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const stacks = [...new Set(projects.flatMap((p) => p.stack))];
   const normalizedQuery = query.trim().toLowerCase();
@@ -100,6 +119,20 @@ export default function Projects() {
       const matchesQuery = normalizedQuery === "" || haystack.includes(normalizedQuery);
       return matchesStack && matchesQuery;
     });
+
+  const sorted = [...filtered].sort((a, b) => {
+    if (sortMode === "name") {
+      return a.project.name.localeCompare(b.project.name);
+    }
+    if (sortMode === "stars") {
+      const byStars =
+        (meta[b.project.slug]?.stars ?? 0) - (meta[a.project.slug]?.stars ?? 0);
+      return byStars !== 0 ? byStars : a.index - b.index;
+    }
+    const pushedA = meta[a.project.slug]?.pushedAt ?? "";
+    const pushedB = meta[b.project.slug]?.pushedAt ?? "";
+    return pushedB.localeCompare(pushedA) || a.index - b.index;
+  });
 
   const toggleStack = (stack: string) => {
     setSelected((prev) =>
@@ -118,20 +151,57 @@ export default function Projects() {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
       <SectionHeading method="GET" path="/projects" subtitle={t("projects.subtitle")} />
 
-      <div className="relative mt-6 max-w-sm">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative w-full sm:max-w-sm">
         <Search
           size={16}
           aria-hidden="true"
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
         />
         <input
+          ref={searchRef}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setQuery("");
+              e.currentTarget.blur();
+            }
+          }}
           aria-label={t("projects.searchLabel")}
           placeholder={t("projects.searchPlaceholder")}
-          className="min-h-10 w-full rounded-sm border border-surface-border bg-surface-card py-2 pl-9 pr-3 font-mono text-sm text-text-main placeholder:text-text-muted"
+          className="min-h-10 w-full rounded-sm border border-surface-border bg-surface-card py-2 pl-9 pr-10 font-mono text-sm text-text-main placeholder:text-text-muted"
         />
+        {query === "" ? (
+          <kbd
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-surface-border bg-bg-base px-1.5 py-0.5 font-mono text-xs text-text-muted"
+          >
+            /
+          </kbd>
+        ) : null}
+      </div>
+
+      <div role="group" aria-label={t("projects.sortLabel")} className="flex flex-wrap gap-2">
+        {(
+          [
+            { value: "updated", label: t("projects.sortUpdated") },
+            { value: "name", label: t("projects.sortName") },
+            { value: "stars", label: t("projects.sortStars") },
+          ] as const
+        ).map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={sortMode === option.value}
+            onClick={() => setSortMode(option.value)}
+            className={chipClass(sortMode === option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
       </div>
 
       <div role="group" aria-label={t("projects.filterLabel")} className="mt-3 flex flex-wrap gap-2">
@@ -171,7 +241,7 @@ export default function Projects() {
         </p>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map(({ project, index }) => (
+          {sorted.map(({ project, index }) => (
             <ProjectCard key={project.slug} project={project} index={index} meta={meta[project.slug]} />
           ))}
         </div>
