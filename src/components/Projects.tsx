@@ -86,6 +86,7 @@ export default function Projects() {
   const { meta, loading } = useProjectMeta(projects);
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
+  const [sortMode, setSortMode] = useState<"updated" | "name" | "stars">("updated");
   const searchRef = useRef<HTMLInputElement>(null);
 
   // "/" jumps to project search from anywhere except form fields.
@@ -119,6 +120,20 @@ export default function Projects() {
       return matchesStack && matchesQuery;
     });
 
+  const sorted = [...filtered].sort((a, b) => {
+    if (sortMode === "name") {
+      return a.project.name.localeCompare(b.project.name);
+    }
+    if (sortMode === "stars") {
+      const byStars =
+        (meta[b.project.slug]?.stars ?? 0) - (meta[a.project.slug]?.stars ?? 0);
+      return byStars !== 0 ? byStars : a.index - b.index;
+    }
+    const pushedA = meta[a.project.slug]?.pushedAt ?? "";
+    const pushedB = meta[b.project.slug]?.pushedAt ?? "";
+    return pushedB.localeCompare(pushedA) || a.index - b.index;
+  });
+
   const toggleStack = (stack: string) => {
     setSelected((prev) =>
       prev.includes(stack) ? prev.filter((s) => s !== stack) : [...prev, stack],
@@ -136,7 +151,8 @@ export default function Projects() {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
       <SectionHeading method="GET" path="/projects" subtitle={t("projects.subtitle")} />
 
-      <div className="relative mt-6 max-w-sm">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative w-full sm:max-w-sm">
         <Search
           size={16}
           aria-hidden="true"
@@ -165,6 +181,27 @@ export default function Projects() {
             /
           </kbd>
         ) : null}
+      </div>
+
+      <div role="group" aria-label={t("projects.sortLabel")} className="flex flex-wrap gap-2">
+        {(
+          [
+            { value: "updated", label: t("projects.sortUpdated") },
+            { value: "name", label: t("projects.sortName") },
+            { value: "stars", label: t("projects.sortStars") },
+          ] as const
+        ).map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={sortMode === option.value}
+            onClick={() => setSortMode(option.value)}
+            className={chipClass(sortMode === option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
       </div>
 
       <div role="group" aria-label={t("projects.filterLabel")} className="mt-3 flex flex-wrap gap-2">
@@ -204,7 +241,7 @@ export default function Projects() {
         </p>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map(({ project, index }) => (
+          {sorted.map(({ project, index }) => (
             <ProjectCard key={project.slug} project={project} index={index} meta={meta[project.slug]} />
           ))}
         </div>
