@@ -62,8 +62,8 @@ export default function IdentityCard({ status }: { status: string }) {
         <img
           src={profile.avatarUrl}
           alt=""
-          width={1024}
-          height={640}
+          width={1296}
+          height={972}
           className="aspect-[16/10] w-full object-cover object-[center_38%]"
           loading="eager"
         />
