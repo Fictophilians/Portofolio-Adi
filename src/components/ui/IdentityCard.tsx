@@ -4,8 +4,8 @@ import { profile } from "../../data/profile";
 import { prefersReducedMotion } from "../../hooks";
 
 /**
- * Minimal identity card with a restrained cursor tilt + glare.
- * Tilt is capped at ~6deg, disabled for touch and reduced motion.
+ * Identity card: cover photo on top, identity text below.
+ * Restrained cursor tilt + glare, capped ~6deg, off for touch/reduced motion.
  */
 export default function IdentityCard({ status }: { status: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -45,7 +45,7 @@ export default function IdentityCard({ status }: { status: string }) {
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ transform }}
-      className={`relative overflow-hidden rounded-lg border border-surface-border bg-surface-card p-6 hover:border-primary/40 sm:p-7 ${
+      className={`relative overflow-hidden rounded-lg border-[1.5px] border-card-border bg-surface-card shadow-[0_6px_22px_rgba(20,22,26,0.08)] hover:border-primary/50 ${
         tilting ? "transition-transform duration-100 ease-out" : "transition-all duration-300 ease-out"
       }`}
     >
@@ -58,22 +58,23 @@ export default function IdentityCard({ status }: { status: string }) {
         }}
       />
 
-      <div className="relative flex items-start justify-between gap-4">
+      <div className="relative">
         <img
           src={profile.avatarUrl}
           alt=""
-          width={64}
-          height={64}
-          className="h-16 w-16 rounded-md border border-surface-border object-cover"
+          width={2304}
+          height={1728}
+          className="aspect-[16/10] w-full object-cover object-[center_38%]"
           loading="eager"
         />
-        <span className="inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-accent-soft px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-main">
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-surface-card px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-main shadow-[0_2px_8px_rgba(20,22,26,0.18)]">
           <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
           {status}
         </span>
       </div>
 
-      <p className="relative mt-5 font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</p>
+      <div className="border-t border-surface-border p-6 pt-5 sm:p-7 sm:pt-6">
+      <p className="relative font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</p>
       <p className="relative mt-1 text-sm text-text-muted">
         {profile.roles[0]} · <span className="font-mono">@{profile.username}</span>
       </p>
@@ -97,6 +98,7 @@ export default function IdentityCard({ status }: { status: string }) {
         <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted">
           node · react · postgres
         </span>
+      </div>
       </div>
     </article>
   );

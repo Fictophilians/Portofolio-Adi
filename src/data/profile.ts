@@ -6,8 +6,7 @@ export const profile = {
   school: "SMKS Taruna Bhakti Depok",
   location: "Depok, Jawa Barat",
   focus: "Web · Mobile · Full-stack",
-  // GitHub avatar is the interim portrait until a real photo is ready.
-  avatarUrl: "https://avatars.githubusercontent.com/u/245476472?v=4",
+  avatarUrl: "/profile-cover.jpg",
   email: "adisetionugroho28@gmail.com",
   github: "https://github.com/Fictophilians",
   linkedin: "https://www.linkedin.com/in/adi-setio-nugroho-a0902b393/",
