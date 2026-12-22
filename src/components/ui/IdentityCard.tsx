@@ -58,16 +58,16 @@ export default function IdentityCard({ status }: { status: string }) {
         }}
       />
 
-      <div className="relative flex items-start justify-between gap-4">
+      <div className="relative">
         <img
           src={profile.avatarUrl}
           alt=""
-          width={96}
-          height={96}
-          className="h-24 w-24 shrink-0 rounded-md border border-surface-border object-cover sm:h-28 sm:w-28"
+          width={176}
+          height={176}
+          className="h-36 w-36 rounded-lg border border-surface-border object-cover sm:h-44 sm:w-44"
           loading="eager"
         />
-        <span className="inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-accent-soft px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-main">
+        <span className="absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-accent-soft px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-main">
           <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
           {status}
         </span>
