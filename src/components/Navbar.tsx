@@ -30,26 +30,31 @@ export default function Navbar() {
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${progress})`;
       }
+
+      // Active section = the last linked section whose top has passed the
+      // header. Deterministic at any scroll stop, unlike a narrow
+      // intersection band that can leave a stale section highlighted.
+      const probe = 96;
+      let current: string | null = null;
+      for (const link of LINKS) {
+        const el = document.getElementById(link.href.slice(1));
+        if (el && el.getBoundingClientRect().top <= probe) current = el.id;
+      }
+      // Near the page bottom the last section may never reach the probe
+      // line on short viewports; treat the end of the page as its section.
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) {
+        current = LINKS[LINKS.length - 1].href.slice(1);
+      }
+      setActiveId(current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        }
-      },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
-    );
-    for (const link of LINKS) {
-      const el = document.getElementById(link.href.slice(1));
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Close the mobile panel first, then scroll explicitly. Native anchor jumps
