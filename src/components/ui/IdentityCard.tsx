@@ -62,9 +62,9 @@ export default function IdentityCard({ status }: { status: string }) {
         <img
           src={profile.avatarUrl}
           alt=""
-          width={768}
-          height={480}
-          className="aspect-[16/10] w-full object-cover object-[center_28%]"
+          width={1024}
+          height={640}
+          className="aspect-[16/10] w-full object-cover object-[center_38%]"
           loading="eager"
         />
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-surface-card px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-main shadow-[0_2px_8px_rgba(20,22,26,0.18)]">
