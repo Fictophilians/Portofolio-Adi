@@ -86,7 +86,7 @@ export default function Projects() {
   const { meta, loading } = useProjectMeta(projects);
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
-  const [sortMode, setSortMode] = useState<"updated" | "name" | "stars">("updated");
+  const [sortMode, setSortMode] = useState<"updated" | "name">("updated");
   const searchRef = useRef<HTMLInputElement>(null);
 
   // "/" jumps to project search from anywhere except form fields.
@@ -123,11 +123,6 @@ export default function Projects() {
   const sorted = [...filtered].sort((a, b) => {
     if (sortMode === "name") {
       return a.project.name.localeCompare(b.project.name);
-    }
-    if (sortMode === "stars") {
-      const byStars =
-        (meta[b.project.slug]?.stars ?? 0) - (meta[a.project.slug]?.stars ?? 0);
-      return byStars !== 0 ? byStars : a.index - b.index;
     }
     const pushedA = meta[a.project.slug]?.pushedAt ?? "";
     const pushedB = meta[b.project.slug]?.pushedAt ?? "";
@@ -188,7 +183,6 @@ export default function Projects() {
           [
             { value: "updated", label: t("projects.sortUpdated") },
             { value: "name", label: t("projects.sortName") },
-            { value: "stars", label: t("projects.sortStars") },
           ] as const
         ).map((option) => (
           <button
