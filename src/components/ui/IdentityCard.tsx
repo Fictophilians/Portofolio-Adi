@@ -45,7 +45,7 @@ export default function IdentityCard({ status }: { status: string }) {
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ transform }}
-      className={`relative overflow-hidden rounded-lg border border-surface-border bg-surface-card hover:border-primary/40 ${
+      className={`relative overflow-hidden rounded-lg border-[1.5px] border-card-border bg-surface-card shadow-[0_6px_22px_rgba(20,22,26,0.08)] hover:border-primary/50 ${
         tilting ? "transition-transform duration-100 ease-out" : "transition-all duration-300 ease-out"
       }`}
     >
@@ -73,7 +73,7 @@ export default function IdentityCard({ status }: { status: string }) {
         </span>
       </div>
 
-      <div className="p-6 pt-5 sm:p-7 sm:pt-6">
+      <div className="border-t border-surface-border p-6 pt-5 sm:p-7 sm:pt-6">
       <p className="relative font-display text-2xl font-semibold tracking-tight text-text-main">{profile.name}</p>
       <p className="relative mt-1 text-sm text-text-muted">
         {profile.roles[0]} · <span className="font-mono">@{profile.username}</span>
