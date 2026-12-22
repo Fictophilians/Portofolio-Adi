@@ -11,6 +11,17 @@ Website portofolio satu halaman milik Adi Setio Nugroho — Full-Stack & Backend
 dari Depok, Jawa Barat. Menyajikan profil, project pilihan (klik langsung ke repo GitHub),
 keahlian dengan logo brand, sertifikat, dan kontak.
 
+## Aktivitas GitHub
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Fictophilians&background=0E1013&border=1E2329&stroke=2563EB&ring=2563EB&fire=2563EB&currStreakNum=F7F7F4&sideNums=F7F7F4&currStreakLabel=2563EB&sideLabels=8A9199&dates=8A9199&date_format=j%20M%5B%20Y%5D">
+  <img src="https://streak-stats.demolab.com?user=Fictophilians&background=F7F7F4&border=D8D8D2&stroke=2563EB&ring=2563EB&fire=2563EB&currStreakNum=0E1013&sideNums=0E1013&currStreakLabel=2563EB&sideLabels=5B6470&dates=8A9199&date_format=j%20M%5B%20Y%5D" alt="GitHub streak Fictophilians" />
+</picture>
+
+Kartu streak di atas di-render live dari GitHub (bukan angka statis), jadi otomatis
+ikut ter-update. Warnanya disamakan dengan token desain di `src/index.css` —
+paper `#F7F7F4` / obsidian `#0E1013` / signal blue `#2563EB` — dan ikut dark/light mode.
+
 ## Fitur
 
 - **Dwibahasa ID/EN** dengan toggle pill; seluruh antarmuka (termasuk label endpoint) diterjemahkan.
