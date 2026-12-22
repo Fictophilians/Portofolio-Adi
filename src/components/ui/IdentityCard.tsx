@@ -62,9 +62,9 @@ export default function IdentityCard({ status }: { status: string }) {
         <img
           src={profile.avatarUrl}
           alt=""
-          width={64}
-          height={64}
-          className="h-16 w-16 rounded-md border border-surface-border object-cover"
+          width={96}
+          height={96}
+          className="h-24 w-24 shrink-0 rounded-md border border-surface-border object-cover sm:h-28 sm:w-28"
           loading="eager"
         />
         <span className="inline-flex items-center gap-1.5 rounded-sm border border-surface-border bg-accent-soft px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-main">
