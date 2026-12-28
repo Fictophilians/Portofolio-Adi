@@ -56,6 +56,14 @@ describe("projects data", () => {
       expect(project.description.en.trim()).not.toBe("");
     }
   });
+
+  it("includes BookVault as a featured project pointing at its GitHub repository", () => {
+    const bookVault = projects.find((p) => p.name === "BookVault");
+    expect(bookVault).toBeDefined();
+    expect(bookVault?.featured).toBe(true);
+    expect(repoUrl(bookVault!)).toBe("https://github.com/Fictophilians/BookVault");
+    expect(bookVault?.stack).toEqual(["Flutter", "TypeScript", "Express", "PostgreSQL"]);
+  });
 });
 
 describe("tech stack icons", () => {

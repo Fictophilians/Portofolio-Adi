@@ -47,6 +47,17 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: "BookVault",
+    description: {
+      id: "Aplikasi perpustakaan umum: client Flutter dengan backend Express, Prisma, dan PostgreSQL (Supabase). Mendukung katalog berpaginasi, auth JWT, peminjaman 7 hari dengan hitung denda otomatis, panel admin, dan sinkronisasi foto profil.",
+      en: "Public library app: Flutter client with an Express, Prisma, and PostgreSQL (Supabase) backend. Features a paginated catalog, JWT auth, 7-day loans with automatic late-fee calculation, an admin panel, and synced profile photos.",
+    },
+    stack: ["Flutter", "TypeScript", "Express", "PostgreSQL"],
+    slug: "Fictophilians/BookVault",
+    repo: "https://github.com/Fictophilians/BookVault",
+    featured: true,
+  },
+  {
     name: "NOIR",
     description: {
       id: "Pengalaman belanja online modern: katalog produk, halaman detail, dan alur checkout dalam satu antarmuka e-commerce.",

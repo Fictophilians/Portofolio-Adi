@@ -4,12 +4,12 @@ import { profile } from "../data/profile";
 import { Reveal, SectionHeading } from "./motion/Reveal";
 
 export default function Contact() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const channels = [
-    { label: "Email", method: "MAILTO", value: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
-    { label: "LinkedIn", method: "HTTPS", value: "Adi Setio Nugroho", href: profile.linkedin, Icon: Linkedin },
-    { label: "GitHub", method: "HTTPS", value: `@${profile.username}`, href: profile.github, Icon: Github },
+    { label: "Email", method: "MAILTO", value: profile.email, href: `mailto:${profile.email}`, Icon: Mail, masked: false },
+    { label: "LinkedIn", method: "HTTPS", value: "Adi Setio Nugroho", href: profile.linkedin, Icon: Linkedin, masked: false },
+    { label: "GitHub", method: "HTTPS", value: `@${profile.username}`, href: profile.github, Icon: Github, masked: false },
     ...(profile.whatsapp
       ? [
           {
@@ -18,6 +18,7 @@ export default function Contact() {
             value: profile.whatsappDisplay,
             href: profile.whatsapp,
             Icon: MessageCircle,
+            masked: true,
           },
         ]
       : []),
@@ -29,7 +30,7 @@ export default function Contact() {
 
       <Reveal className="mt-8 sm:mt-10">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {channels.map(({ label, method, value, href, Icon }) => (
+          {channels.map(({ label, method, value, href, Icon, masked }) => (
             <a
               key={label}
               href={href}
@@ -44,8 +45,14 @@ export default function Contact() {
                   <span className={method === "POST" ? "text-success" : "text-primary"}>{method}</span> /{label.toLowerCase()}
                 </span>
                 <span className="block truncate text-sm font-medium text-text-main">
-                  <span className="sr-only">{label}: </span>
-                  {value}
+                  <span className="sr-only">
+                    {masked
+                      ? lang === "id"
+                        ? `${label}: nomor sebagian disensor`
+                        : `${label}: number partially masked`
+                      : `${label}: `}
+                  </span>
+                  <span aria-hidden={masked ? "true" : undefined}>{value}</span>
                 </span>
               </span>
             </a>

@@ -222,7 +222,7 @@ export default function Projects() {
 
       {loading ? (
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
-          {Array.from({ length: 6 }).map((_, i) => (
+          {Array.from({ length: projects.length }).map((_, i) => (
             <div key={i} className="h-60 animate-pulse rounded-lg bg-surface-card" />
           ))}
         </div>

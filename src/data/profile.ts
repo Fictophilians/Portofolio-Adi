@@ -1,3 +1,5 @@
+import { maskPhone } from "../lib/maskPhone";
+
 export const profile = {
   name: "Adi Setio Nugroho",
   shortName: "ADI",
@@ -11,5 +13,5 @@ export const profile = {
   github: "https://github.com/Fictophilians",
   linkedin: "https://www.linkedin.com/in/adi-setio-nugroho-a0902b393/",
   whatsapp: "https://wa.me/6285692631896",
-  whatsappDisplay: "+62 856-9263-1896",
+  whatsappDisplay: maskPhone("+62 856-9263-1896"),
 };
