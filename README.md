@@ -36,6 +36,7 @@ paper `#F7F7F4` / obsidian `#0E1013` / signal blue `#2563EB` — dan ikut dark/l
 - [DevHunter](https://github.com/Fictophilians/DevHunter) — pelacak lamaran kerja/magang (TypeScript, React, Express, PostgreSQL)
 - [FadeIn](https://github.com/Fictophilians/FadeIn) — sistem booking barbershop, REST API + Flutter (Express, MySQL, JWT)
 - [Bloggerist](https://github.com/Fictophilians/BlogApp-Bloggerist) — aplikasi blog mobile Flutter dengan backend Express terpisah
+- [BookVault](https://github.com/Fictophilians/BookVault) — aplikasi perpustakaan umum: Flutter + Express, Prisma, dan PostgreSQL (Supabase)
 - [NOIR](https://github.com/Fictophilians/PROJEK-UJI-LEVEL-NOIR) — pengalaman belanja online modern (HTML, CSS, JavaScript)
 - [Dinely](https://github.com/aras-SIGMA/Dinely) — aplikasi pemesanan makanan Svelte (kolaborasi)
 - [D.N Biografi](https://github.com/Fictophilians/D.N-Biografi) — website profil biografis D.N. Aidit (HTML, CSS)
@@ -66,7 +67,7 @@ Catatan konten:
 
 - **Foto profil**: saat ini memakai avatar GitHub. Ganti `avatarUrl` di `profile.ts` dengan file lokal (mis. `/profile.jpg` di `public/`) saat foto asli siap.
 - **Sertifikat Dicoding**: gambar sertifikat sudah termasuk di `src/assets/`. Tambahkan `link` verifikasi (`dicoding.com/certificates/...`) di `certifications.ts` kalau nanti tersedia.
-- **WhatsApp**: sudah terisi di `profile.ts` dan tampil di section kontak (layout 2×2) serta footer.
+- **WhatsApp**: sudah terisi di `profile.ts` dan tampil di section kontak (layout 2×2) serta footer; tampilan angkanya disensor sebagian dengan `*` lewat `src/lib/maskPhone.ts` sementara tautan `wa.me` tetap aktif.
 
 ## Struktur
 
